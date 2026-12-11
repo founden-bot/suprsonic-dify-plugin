@@ -68,3 +68,7 @@ nothing itself.
 - Source: https://github.com/founden-bot/suprsonic-dify-plugin
 - API reference: https://suprsonic.ai/docs/api
 - Contact: support@suprsonic.ai
+
+## Usage terms
+
+Suprsonic API calls and outputs may be used inside your own products, apps, agents, and client workflows. Reselling raw API access is not permitted.
