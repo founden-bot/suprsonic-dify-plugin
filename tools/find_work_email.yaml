@@ -1,0 +1,74 @@
+identity:
+  name: find_work_email
+  author: suprsonic
+  label:
+    en_US: "Find a work email"
+description:
+  human:
+    en_US: "A person's work email from their name and company domain, with its confidence and verification status."
+  llm: "Find verified professional email addresses by name and company domain. Returns the address with its confidence (0 to 1) and verification status. An address that delivers but carries nothing of the person's surname (a first-name address such as laura@, which can be anyone's of that first name there) is `owner_unconfirmed`, with a note, and costs nothing: confirm whose it is before writing to it. Use to find a named person's work email at a company. To check an address you already have use email-verify; for the person's background use profiles. Cost: 2 credits, charged only when a call succeeds. From a prepaid balance: $40 per 1,000 calls."
+parameters:
+- name: first_name
+  type: string
+  required: true
+  label:
+    en_US: "First name"
+  human_description:
+    en_US: "First name."
+  llm_description: "First name."
+  form: llm
+  placeholder:
+    en_US: "e.g. John"
+- name: last_name
+  type: string
+  required: true
+  label:
+    en_US: "Last name"
+  human_description:
+    en_US: "Last name."
+  llm_description: "Last name."
+  form: llm
+  placeholder:
+    en_US: "e.g. Doe"
+- name: domain
+  type: string
+  required: true
+  label:
+    en_US: "Domain"
+  human_description:
+    en_US: "Company domain."
+  llm_description: "Company domain."
+  form: llm
+  placeholder:
+    en_US: "e.g. acme.com"
+- name: company
+  type: string
+  required: false
+  label:
+    en_US: "Company"
+  human_description:
+    en_US: "Company name (optional)."
+  llm_description: "Company name (optional)."
+  form: llm
+  placeholder:
+    en_US: "e.g. Acme Corp"
+output_schema:
+  type: object
+  properties:
+    email:
+      type: string
+    email_type:
+      type: string
+    confidence:
+      type: number
+    verification_status:
+      type: string
+    first_name:
+      type: string
+    last_name:
+      type: string
+    domain:
+      type: string
+extra:
+  python:
+    source: tools/find_work_email.py

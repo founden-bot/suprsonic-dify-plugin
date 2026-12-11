@@ -1,0 +1,210 @@
+identity:
+  name: web_search
+  author: suprsonic
+  label:
+    en_US: "Web search"
+description:
+  human:
+    en_US: "Google results (web, News, Scholar, Shopping, Maps places and reviews) or a written answer with its sources."
+  llm: "Search the web for AI-synthesized answers, raw Google results or both: the web, News, Scholar, Shopping, and Google Maps places with their reviews. Returns, by mode: serp the organic results (title, url, snippet, position, and the displayed link, date and sitelinks where Google shows them) with the page's People also ask questions, related searches, answer box, top stories and knowledge graph; ai a written answer with the URLs it cites; deep both. With vertical news, scholar or shopping the results are Google's News tab (date and publisher), Google Scholar's papers (publication line, year, citations, versions and a PDF link where Scholar has one) or Google Shopping's products (store, price, rating and product id); with maps Google Maps' places, 20 a page (address, coordinates, rating, phone, website, hours, and Google's place_id, data_id and cid), with the map centre (ll) to read the next page around; with reviews one place's Google reviews, 20 a page (rating, date, text, likes, reviewer, photos and the owner's response), with the next_page_token of the page after. Use for current facts, news and finding pages. To read one page in full use scrape; for a report built from many sources use research. Cost: serp 1 credit, ai 2 credits, deep 3 credits, charged only when a call succeeds. Options change it: vertical \"maps\" +1. From a prepaid balance: serp $3, ai $15, deep $18 per 1,000 calls."
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: "Query"
+  human_description:
+    en_US: "The search query. For vertical reviews, the place: its place_id, data_id or cid, as a maps search returns them."
+  llm_description: "The search query. For vertical reviews, the place: its place_id, data_id or cid, as a maps search returns them."
+  form: llm
+  placeholder:
+    en_US: "e.g. latest AI funding rounds 2026"
+- name: num_results
+  type: number
+  required: false
+  label:
+    en_US: "Number of results"
+  human_description:
+    en_US: "Maximum number of organic results (serp and deep modes), up to 10: Google serves ten to a page, so read further results with page. For vertical shopping, up to the page's 40 or so products. Maps and reviews return their whole page of 20."
+  llm_description: "Maximum number of organic results (serp and deep modes), up to 10: Google serves ten to a page, so read further results with page. For vertical shopping, up to the page's 40 or so products. Maps and reviews return their whole page of 20."
+  form: llm
+  default: 10
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: "Country"
+  human_description:
+    en_US: "ISO country code of the Google results (serp and deep modes)."
+  llm_description: "ISO country code of the Google results (serp and deep modes)."
+  form: llm
+  default: "us"
+- name: page
+  type: number
+  required: false
+  label:
+    en_US: "Page"
+  human_description:
+    en_US: "Page of Google's results, ten to a page as Google serves them (serp and deep modes): 2 is results 11 to 20. For vertical maps, twenty places to a page, read past the first with ll; reviews page with page_token."
+  llm_description: "Page of Google's results, ten to a page as Google serves them (serp and deep modes): 2 is results 11 to 20. For vertical maps, twenty places to a page, read past the first with ll; reviews page with page_token."
+  form: llm
+  default: 1
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: "Language"
+  human_description:
+    en_US: "Language Google answers in, as its hl code such as en, de or fr (serp and deep modes)."
+  llm_description: "Language Google answers in, as its hl code such as en, de or fr (serp and deep modes)."
+  form: llm
+  default: "en"
+- name: location
+  type: string
+  required: false
+  label:
+    en_US: "Location"
+  human_description:
+    en_US: "A city or region to lean results toward, such as Austin, Texas, United States (serp and deep modes). Google takes it as a hint: the country decides most results, so it is not a city-exact rank check."
+  llm_description: "A city or region to lean results toward, such as Austin, Texas, United States (serp and deep modes). Google takes it as a hint: the country decides most results, so it is not a city-exact rank check."
+  form: llm
+  placeholder:
+    en_US: "e.g. Austin, Texas, United States"
+- name: freshness
+  type: select
+  required: false
+  label:
+    en_US: "Freshness"
+  human_description:
+    en_US: "Only sources from this window, in every mode."
+  llm_description: "Only sources from this window, in every mode."
+  form: llm
+  default: "any"
+  options:
+  - value: "any"
+    label:
+      en_US: "Any time"
+  - value: "day"
+    label:
+      en_US: "Past 24 hours"
+  - value: "week"
+    label:
+      en_US: "Past week"
+  - value: "month"
+    label:
+      en_US: "Past month"
+- name: vertical
+  type: select
+  required: false
+  label:
+    en_US: "Vertical"
+  human_description:
+    en_US: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode, 2 credits) or one place's Google reviews (serp mode). The ai mode reads the web only."
+  llm_description: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode, 2 credits) or one place's Google reviews (serp mode). The ai mode reads the web only."
+  form: llm
+  default: "web"
+  options:
+  - value: "web"
+    label:
+      en_US: "Web"
+  - value: "news"
+    label:
+      en_US: "News"
+  - value: "scholar"
+    label:
+      en_US: "Scholar"
+  - value: "shopping"
+    label:
+      en_US: "Shopping"
+  - value: "maps"
+    label:
+      en_US: "Maps places"
+  - value: "reviews"
+    label:
+      en_US: "Place reviews"
+- name: ll
+  type: string
+  required: false
+  label:
+    en_US: "Map centre (ll)"
+  human_description:
+    en_US: "Vertical maps: the map centre to search around, as Google writes it (@lat,lng,zoom). A page past the first needs one: pass the ll the first page returned."
+  llm_description: "Vertical maps: the map centre to search around, as Google writes it (@lat,lng,zoom). A page past the first needs one: pass the ll the first page returned."
+  form: llm
+  placeholder:
+    en_US: "e.g. @30.2672,-97.7431,14z"
+- name: sort_by
+  type: select
+  required: false
+  label:
+    en_US: "Sort by"
+  human_description:
+    en_US: "Vertical reviews: the order reviews come in."
+  llm_description: "Vertical reviews: the order reviews come in."
+  form: llm
+  default: "most_relevant"
+  options:
+  - value: "most_relevant"
+    label:
+      en_US: "Most relevant"
+  - value: "newest"
+    label:
+      en_US: "Newest"
+  - value: "highest_rating"
+    label:
+      en_US: "Highest rating"
+  - value: "lowest_rating"
+    label:
+      en_US: "Lowest rating"
+- name: page_token
+  type: string
+  required: false
+  label:
+    en_US: "Page token"
+  human_description:
+    en_US: "Vertical reviews: the next_page_token the page before returned, for the next 20 reviews."
+  llm_description: "Vertical reviews: the next_page_token the page before returned, for the next 20 reviews."
+  form: llm
+- name: mode
+  type: select
+  required: false
+  label:
+    en_US: "Mode"
+  human_description:
+    en_US: "Mode: serp (Raw Google SERP results), ai (AI-synthesized answers with citations), deep (SERP + AI synthesis combined)."
+  llm_description: "Mode: serp (Raw Google SERP results), ai (AI-synthesized answers with citations), deep (SERP + AI synthesis combined)."
+  form: llm
+  options:
+  - value: "serp"
+    label:
+      en_US: "SERP"
+  - value: "ai"
+    label:
+      en_US: "AI"
+  - value: "deep"
+    label:
+      en_US: "Deep"
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    citations:
+      type: array
+    organic_results:
+      type: array
+    knowledge_graph:
+      type: object
+    featured_snippet:
+      type: string
+    people_also_ask:
+      type: array
+    related_searches:
+      type: array
+    answer_box:
+      type: object
+    top_stories:
+      type: array
+extra:
+  python:
+    source: tools/web_search.py

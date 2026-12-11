@@ -1,0 +1,70 @@
+# Suprsonic for Dify
+
+One API key for Google search (web, News, Shopping, Maps places and reviews), web scraping, screenshots, research reports, company enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, image generation, text to speech and transcription. Pay per call in credits; no subscription.
+
+Suprsonic is one account over the providers behind each capability (Google results, scrapers, enrichment data, voice
+and image models), so a Dify agent or workflow gets search, scraping, enrichment, voice and images with one key and one
+balance instead of a subscription per vendor.
+
+## Setup
+
+1. Create a Suprsonic API key at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=dify&utm_medium=plugin&utm_campaign=readme_setup).
+   A new account gets 25 free credits once its email is confirmed.
+2. In Dify, open **Plugins**, install **Suprsonic**, then open **Tools > Suprsonic > Authorize** and paste the key
+   (it starts with `omk_`). The key is checked against your account when you save it.
+3. Add any Suprsonic tool to an agent, a chatflow or a workflow.
+
+Connection requirements: the plugin calls `https://suprsonic.ai` over HTTPS only.
+
+## Tools
+
+| Tool | What it does | Credits per call |
+|---|---|---|
+| Web search | Google results (web, News, Scholar, Shopping, Maps places and reviews) or a written answer with its sources. | serp 1 credit, ai 2 credits, deep 3 credits |
+| Scrape a web page | Read a web page as clean Markdown or HTML, with its title, description and links. | fast 1 credit, standard 2 credits, thorough 5 credits |
+| Screenshot a web page | Capture a rendered screenshot of a web page as an image. | 1 credit |
+| Research a topic | A written research report from many web sources, with the sources and entities it found. | standard 10 credits, deep 20 credits, comprehensive 35 credits |
+| Enrich a company | A company's industry, size, headcount, location, founding year, revenue range and links, from its domain. | 3 credits |
+| Find a work email | A person's work email from their name and company domain, with its confidence and verification status. | 2 credits |
+| Verify an email address | Whether an address can receive mail, and whether it is disposable, free or catch-all. | 1 credit |
+| Validate a phone number | Whether a number is valid and in service, mobile, landline or VoIP, and its carrier. | 3 credits |
+| Website tech stack and WHOIS | A website's technology stack, WHOIS, DNS, SSL and hosting, from its domain. | overview 2 credits, whois 1 credit, dns 1 credit, tech-stack 2 credits, security 2 credits, subdomains 2 credits |
+| Generate an image | An image from a text prompt, as a file. | 512px 1 credit, 1K 2 credits, 2K 3 credits, 4K 5 credits |
+| Text to speech | Lifelike speech from text, as an MP3 file. | 2 credits |
+| Transcribe audio or a video link | The transcript of an audio file or a YouTube link, with timestamps and speakers. | 3 credits |
+
+A call is charged only when it succeeds. Every tool returns its whole answer as JSON and each top-level field as a
+workflow variable; search, scrape, research and transcription also return their text for agents, and image, speech
+and screenshot tools return the file.
+
+## Credits
+
+Credits are bought once, with no subscription, and never expire:
+
+- [Starter Pack: $9 for 500 credits](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=dify&utm_medium=plugin&utm_campaign=readme)
+- [Builder Pack: $25 for 2,000 credits](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=dify&utm_medium=plugin&utm_campaign=readme)
+- [Developer Pack: $29 for 2,500 credits](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=dify&utm_medium=plugin&utm_campaign=readme)
+- [$50 Pack: $50 for 4,500 credits](https://suprsonic.ai/get-api-key?buy_pack=pro_50&utm_source=dify&utm_medium=plugin&utm_campaign=readme)
+
+Larger packs, prepaid balances priced per 1,000 calls and monthly plans are on [suprsonic.ai/plans](https://suprsonic.ai/plans?utm_source=dify&utm_medium=plugin&utm_campaign=readme_plans).
+When a key runs out of credits, the tool's error says so and links to the $9 pack.
+
+## Usage examples
+
+- An agent that answers with fresh sources: add **Web search** (mode `ai` for a written answer with citations, `serp`
+  for Google's raw results).
+- A lead-enrichment workflow: **Enrich a company** from a domain, then **Find a work email** and **Verify an email address**.
+- Local business research: **Web search** with vertical `maps` for places, then vertical `reviews` with a place's
+  `data_id` for its Google reviews.
+- A voice reply: **Text to speech** after an LLM node, returning an MP3 file.
+
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md). The plugin sends each tool's inputs to Suprsonic's API to answer that call and keeps
+nothing itself.
+
+## Source and contact
+
+- Source: https://github.com/founden-bot/suprsonic-dify-plugin
+- API reference: https://suprsonic.ai/docs/api
+- Contact: support@suprsonic.ai

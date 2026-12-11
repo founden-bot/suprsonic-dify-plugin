@@ -1,0 +1,66 @@
+identity:
+  name: website_intel
+  author: suprsonic
+  label:
+    en_US: "Website tech stack and WHOIS"
+description:
+  human:
+    en_US: "A website's technology stack, WHOIS, DNS, SSL and hosting, from its domain."
+  llm: "Get WHOIS, DNS records, SSL analysis, technology fingerprinting, email security, and hosting data for any domain in one call. Returns, by mode, the registration (WHOIS) data, DNS records with email security, the technology stack, a security grade from A to F, or the subdomains; overview combines registration, DNS, SSL and hosting. Use for technical facts about a domain. For business facts about the company behind it use companies; to find a name you can register use domains. Cost: overview 2 credits, whois 1 credit, dns 1 credit, tech-stack 2 credits, security 2 credits, subdomains 2 credits, charged only when a call succeeds. From a prepaid balance: $2 per 1,000 calls."
+parameters:
+- name: domain
+  type: string
+  required: true
+  label:
+    en_US: "Domain"
+  human_description:
+    en_US: "Domain to analyze (e.g. stripe.com)."
+  llm_description: "Domain to analyze (e.g. stripe.com)."
+  form: llm
+  placeholder:
+    en_US: "e.g. stripe.com"
+- name: mode
+  type: select
+  required: false
+  label:
+    en_US: "Mode"
+  human_description:
+    en_US: "Intelligence depth."
+  llm_description: "Intelligence depth."
+  form: llm
+  default: "overview"
+  options:
+  - value: "overview"
+    label:
+      en_US: "Overview"
+  - value: "whois"
+    label:
+      en_US: "WHOIS"
+  - value: "dns"
+    label:
+      en_US: "DNS"
+  - value: "tech-stack"
+    label:
+      en_US: "Tech Stack"
+  - value: "security"
+    label:
+      en_US: "Security"
+  - value: "subdomains"
+    label:
+      en_US: "Subdomains"
+output_schema:
+  type: object
+  properties:
+    domain:
+      type: string
+    whois:
+      type: object
+    dns:
+      type: object
+    ssl:
+      type: object
+    hosting:
+      type: object
+extra:
+  python:
+    source: tools/website_intel.py

@@ -1,0 +1,64 @@
+identity:
+  name: validate_phone
+  author: suprsonic
+  label:
+    en_US: "Validate a phone number"
+description:
+  human:
+    en_US: "Whether a number is valid and in service, mobile, landline or VoIP, and its carrier."
+  llm: "Check a phone number before you dial: valid or not, mobile, landline or VoIP, its carrier, and whether the handset is reachable. Returns the status (valid when a carrier holds the number, invalid when it is malformed, outside its country's numbering plan, held by no carrier or not in service, unknown when its carrier data is withheld) with a sub-status, the number in international and national form, its country, line type (mobile, landline, fixed_voip, non_fixed_voip, toll_free and others), carrier, the network's line status and whether the handset is reachable now (null where the network does not say). A number its country's numbering plan rules out is answered free. Use before calling or texting a number you were given or found, or to sort a list of numbers into mobiles, landlines and VoIP. To find a person's number use phones. Cost: 3 credits, charged only when a call succeeds."
+parameters:
+- name: number
+  type: string
+  required: true
+  label:
+    en_US: "Phone number"
+  human_description:
+    en_US: "Phone number, in international form (+ and country code) or national with country."
+  llm_description: "Phone number, in international form (+ and country code) or national with country."
+  form: llm
+  placeholder:
+    en_US: "e.g. +14155552671"
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: "Country"
+  human_description:
+    en_US: "ISO 3166 two-letter country code of a national number."
+  llm_description: "ISO 3166 two-letter country code of a national number."
+  form: llm
+  placeholder:
+    en_US: "e.g. US"
+output_schema:
+  type: object
+  properties:
+    number:
+      type: string
+    national_format:
+      type: string
+    country:
+      type: string
+    status:
+      type: string
+    sub_status:
+      type: string
+    line_type:
+      type: string
+    mobile:
+      type: boolean
+    voip:
+      type: boolean
+    carrier:
+      type: string
+    mobile_country_code:
+      type: string
+    mobile_network_code:
+      type: string
+    line_status:
+      type: string
+    reachable:
+      type: boolean
+extra:
+  python:
+    source: tools/validate_phone.py

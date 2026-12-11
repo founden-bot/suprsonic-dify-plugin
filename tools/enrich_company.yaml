@@ -1,0 +1,80 @@
+identity:
+  name: enrich_company
+  author: suprsonic
+  label:
+    en_US: "Enrich a company"
+description:
+  human:
+    en_US: "A company's industry, size, headcount, location, founding year, revenue range and links, from its domain."
+  llm: "Enrich company data with firmographics from Icypeas, and the brand identity and description the company's own website publishes. Returns the company's name, description, industry, type, size, founding year, headquarters, employees, estimated revenue range, LinkedIn page, social links, logo and brand colors. Use for business facts about a company. For technical facts about its domain (WHOIS, DNS, SSL, hosting) use site-intel; for a person use profiles. Cost: 3 credits, charged only when a call succeeds. From a prepaid balance: $10 per 1,000 calls."
+parameters:
+- name: domain
+  type: string
+  required: true
+  label:
+    en_US: "Domain"
+  human_description:
+    en_US: "Company domain."
+  llm_description: "Company domain."
+  form: llm
+  placeholder:
+    en_US: "e.g. stripe.com"
+- name: company_name
+  type: string
+  required: false
+  label:
+    en_US: "Company name"
+  human_description:
+    en_US: "Optional name hint."
+  llm_description: "Optional name hint."
+  form: llm
+  placeholder:
+    en_US: "e.g. Stripe"
+output_schema:
+  type: object
+  properties:
+    company_name:
+      type: string
+    domain:
+      type: string
+    description:
+      type: string
+    industry:
+      type: string
+    company_type:
+      type: string
+    company_size:
+      type: string
+    employees:
+      type: number
+    founded_year:
+      type: number
+    headquarters:
+      type: string
+    annual_revenue_range:
+      type: object
+    annual_revenue_printed:
+      type: string
+    linkedin_handle:
+      type: string
+    linkedin_url:
+      type: string
+    twitter_handle:
+      type: string
+    social_links:
+      type: object
+    website:
+      type: string
+    logo_url:
+      type: string
+    icon_url:
+      type: string
+    instagram_handle:
+      type: string
+    value_proposition:
+      type: string
+    ideal_customers:
+      type: string
+extra:
+  python:
+    source: tools/enrich_company.py

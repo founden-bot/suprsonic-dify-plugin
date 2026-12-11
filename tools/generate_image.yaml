@@ -1,0 +1,78 @@
+identity:
+  name: generate_image
+  author: suprsonic
+  label:
+    en_US: "Generate an image"
+description:
+  human:
+    en_US: "An image from a text prompt, as a file."
+  llm: "Generate images from text prompts with OpenAI's GPT Image models, at the size you choose. Returns a hosted URL of the image and the same image as base64 (b64_json), with its content_type (image/png or image/jpeg, as the bytes are), the aspect ratio and the size used. Use to create a new picture from a description. To cut the background out of an existing image use bg-remove; to capture a web page use screenshot. Cost: 512px 1 credit, 1K 2 credits, 2K 3 credits, 4K 5 credits, charged only when a call succeeds."
+parameters:
+- name: prompt
+  type: string
+  required: true
+  label:
+    en_US: "Prompt"
+  human_description:
+    en_US: "Image description."
+  llm_description: "Image description."
+  form: llm
+  placeholder:
+    en_US: "e.g. A modern logo"
+- name: aspect_ratio
+  type: select
+  required: false
+  label:
+    en_US: "Aspect ratio"
+  human_description:
+    en_US: "Aspect ratio."
+  llm_description: "Aspect ratio."
+  form: llm
+  default: "1:1"
+  options:
+  - value: "1:1"
+    label:
+      en_US: "Square"
+  - value: "16:9"
+    label:
+      en_US: "Landscape"
+  - value: "9:16"
+    label:
+      en_US: "Portrait"
+- name: image_size
+  type: select
+  required: false
+  label:
+    en_US: "Image size"
+  human_description:
+    en_US: "Image size: the longer side, about 512, 1024, 2048 or 3840 pixels. The price depends on it."
+  llm_description: "Image size: the longer side, about 512, 1024, 2048 or 3840 pixels. The price depends on it."
+  form: llm
+  default: "512px"
+  options:
+  - value: "512px"
+    label:
+      en_US: "512px"
+  - value: "1K"
+    label:
+      en_US: "1K"
+  - value: "2K"
+    label:
+      en_US: "2K"
+  - value: "4K"
+    label:
+      en_US: "4K"
+output_schema:
+  type: object
+  properties:
+    content_type:
+      type: string
+    prompt:
+      type: string
+    aspect_ratio:
+      type: string
+    image_size:
+      type: string
+extra:
+  python:
+    source: tools/generate_image.py

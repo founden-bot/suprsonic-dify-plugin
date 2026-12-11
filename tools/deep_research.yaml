@@ -1,0 +1,128 @@
+identity:
+  name: deep_research
+  author: suprsonic
+  label:
+    en_US: "Research a topic"
+description:
+  human:
+    en_US: "A written research report from many web sources, with the sources and entities it found."
+  llm: "Deep research that searches the web, scrapes full content, enriches people and company entities, and synthesizes a grounded report with citations. Returns a report (title, summary, sections, key findings, confidence) with numbered sources and the people and companies it found, enriched. Use for a question that needs many sources and a synthesized, cited answer. It takes far longer and costs more than search, which suits a quick fact. Cost: standard 10 credits, deep 20 credits, comprehensive 35 credits, charged only when a call succeeds. Options change it: include_analysis true +5, academic in source_types +2, enrich_entities false -3, synthesis false -5."
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: "Query"
+  human_description:
+    en_US: "The research question or objective."
+  llm_description: "The research question or objective."
+  form: llm
+  placeholder:
+    en_US: "e.g. Compare the top AI chip startups competing with Nvidia in 2026"
+- name: depth
+  type: select
+  required: false
+  label:
+    en_US: "Depth"
+  human_description:
+    en_US: "Research depth."
+  llm_description: "Research depth."
+  form: llm
+  default: "standard"
+  options:
+  - value: "standard"
+    label:
+      en_US: "Standard"
+  - value: "deep"
+    label:
+      en_US: "Deep"
+  - value: "comprehensive"
+    label:
+      en_US: "Comprehensive"
+- name: enrich_entities
+  type: boolean
+  required: false
+  label:
+    en_US: "Enrich entities"
+  human_description:
+    en_US: "Enrich detected people and companies with profile and firmographic data."
+  llm_description: "Enrich detected people and companies with profile and firmographic data."
+  form: llm
+  default: true
+- name: include_analysis
+  type: boolean
+  required: false
+  label:
+    en_US: "Include analysis"
+  human_description:
+    en_US: "Generate computational analysis with charts."
+  llm_description: "Generate computational analysis with charts."
+  form: llm
+  default: false
+- name: synthesis
+  type: boolean
+  required: false
+  label:
+    en_US: "Synthesis"
+  human_description:
+    en_US: "Generate a synthesized report. Set false for raw mode (sources + entities only)."
+  llm_description: "Generate a synthesized report. Set false for raw mode (sources + entities only)."
+  form: llm
+  default: true
+- name: source_types
+  type: string
+  required: false
+  label:
+    en_US: "Source types"
+  human_description:
+    en_US: "Comma-separated source types: web, news, academic."
+  llm_description: "Comma-separated source types: web, news, academic."
+  form: llm
+  default: "web"
+- name: max_sources
+  type: number
+  required: false
+  label:
+    en_US: "Max sources"
+  human_description:
+    en_US: "Maximum number of sources to collect."
+  llm_description: "Maximum number of sources to collect."
+  form: llm
+  default: 15
+- name: freshness
+  type: select
+  required: false
+  label:
+    en_US: "Freshness"
+  human_description:
+    en_US: "Time filter for search results."
+  llm_description: "Time filter for search results."
+  form: llm
+  default: "any"
+  options:
+  - value: "any"
+    label:
+      en_US: "Any time"
+  - value: "day"
+    label:
+      en_US: "Past 24 hours"
+  - value: "week"
+    label:
+      en_US: "Past week"
+  - value: "month"
+    label:
+      en_US: "Past month"
+output_schema:
+  type: object
+  properties:
+    report:
+      type: object
+    sources:
+      type: array
+    entities:
+      type: object
+    metadata:
+      type: object
+extra:
+  python:
+    source: tools/deep_research.py

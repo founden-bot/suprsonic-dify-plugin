@@ -1,0 +1,43 @@
+identity:
+  name: verify_email
+  author: suprsonic
+  label:
+    en_US: "Verify an email address"
+description:
+  human:
+    en_US: "Whether an address can receive mail, and whether it is disposable, free or catch-all."
+  llm: "Check whether an email address takes mail, or is disposable. Returns the status (valid, invalid, unknown when the mailbox is neither confirmed nor rejected, or do_not_mail for a throwaway provider) with a sub-status, whether it is a free mailbox, and the domain's mail servers and provider. Use before emailing an address you were given or found. To find an address from a person's name use emails. Cost: 1 credit, charged only when a call succeeds. From a prepaid balance: $6 per 1,000 calls."
+parameters:
+- name: email
+  type: string
+  required: true
+  label:
+    en_US: "Email"
+  human_description:
+    en_US: "Email to verify."
+  llm_description: "Email to verify."
+  form: llm
+  placeholder:
+    en_US: "e.g. john@example.com"
+output_schema:
+  type: object
+  properties:
+    email:
+      type: string
+    status:
+      type: string
+    sub_status:
+      type: string
+    is_free_email:
+      type: boolean
+    did_you_mean:
+      type: string
+    smtp_provider:
+      type: string
+    mx_found:
+      type: boolean
+    mx_record:
+      type: string
+extra:
+  python:
+    source: tools/verify_email.py

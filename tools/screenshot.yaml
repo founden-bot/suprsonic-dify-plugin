@@ -1,0 +1,87 @@
+identity:
+  name: screenshot
+  author: suprsonic
+  label:
+    en_US: "Screenshot a web page"
+description:
+  human:
+    en_US: "Capture a rendered screenshot of a web page as an image."
+  llm: "Capture a rendered screenshot of any webpage. Returns the image as base64 with its format, its own width and height (a full-page capture is as tall as the page) and its size in bytes. Use to see how a page looks. To read its text use scrape. Cost: 1 credit, charged only when a call succeeds. From a prepaid balance: $15 per 1,000 calls."
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: "Url"
+  human_description:
+    en_US: "URL to capture."
+  llm_description: "URL to capture."
+  form: llm
+  placeholder:
+    en_US: "e.g. https://example.com"
+- name: width
+  type: number
+  required: false
+  label:
+    en_US: "Width"
+  human_description:
+    en_US: "Viewport width."
+  llm_description: "Viewport width."
+  form: llm
+  default: 1280
+- name: height
+  type: number
+  required: false
+  label:
+    en_US: "Height"
+  human_description:
+    en_US: "Viewport height."
+  llm_description: "Viewport height."
+  form: llm
+  default: 720
+- name: format
+  type: select
+  required: false
+  label:
+    en_US: "Format"
+  human_description:
+    en_US: "Output format."
+  llm_description: "Output format."
+  form: llm
+  default: "png"
+  options:
+  - value: "png"
+    label:
+      en_US: "PNG"
+  - value: "jpg"
+    label:
+      en_US: "JPG"
+  - value: "webp"
+    label:
+      en_US: "WebP"
+- name: full_page
+  type: boolean
+  required: false
+  label:
+    en_US: "Full page"
+  human_description:
+    en_US: "Capture full scrollable page."
+  llm_description: "Capture full scrollable page."
+  form: llm
+  default: false
+output_schema:
+  type: object
+  properties:
+    format:
+      type: string
+    width:
+      type: number
+    height:
+      type: number
+    full_page:
+      type: boolean
+    size_bytes:
+      type: number
+extra:
+  python:
+    source: tools/screenshot.py

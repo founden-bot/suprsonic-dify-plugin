@@ -1,0 +1,39 @@
+identity:
+  author: suprsonic
+  name: suprsonic
+  label:
+    en_US: Suprsonic
+  description:
+    en_US: "One API key for Google search (web, News, Shopping, Maps places and reviews), web scraping, screenshots, research reports, company enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, image generation, text to speech and transcription. Pay per call in credits; no subscription."
+  icon: icon.png
+  tags:
+    - search
+    - business
+    - image
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key
+    placeholder:
+      en_US: omk_...
+    help:
+      en_US: Create a key at suprsonic.ai (25 free credits once your email is confirmed). Credits are bought once, from $9, and never expire.
+    url: https://suprsonic.ai/get-api-key?utm_source=dify&utm_medium=plugin&utm_campaign=api_key
+tools:
+  - tools/web_search.yaml
+  - tools/scrape_page.yaml
+  - tools/screenshot.yaml
+  - tools/deep_research.yaml
+  - tools/enrich_company.yaml
+  - tools/find_work_email.yaml
+  - tools/verify_email.yaml
+  - tools/validate_phone.yaml
+  - tools/website_intel.yaml
+  - tools/generate_image.yaml
+  - tools/text_to_speech.yaml
+  - tools/transcribe_audio.yaml
+extra:
+  python:
+    source: provider/suprsonic.py

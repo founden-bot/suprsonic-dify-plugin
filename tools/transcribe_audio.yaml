@@ -1,0 +1,61 @@
+identity:
+  name: transcribe_audio
+  author: suprsonic
+  label:
+    en_US: "Transcribe audio or a video link"
+description:
+  human:
+    en_US: "The transcript of an audio file or a YouTube link, with timestamps and speakers."
+  llm: "Transcribe audio, video or a YouTube link with speaker diarization and timestamps. Returns the full transcript with its confidence, language, duration, word and speaker counts, and the utterances, each with its speaker and start and end time. Use for meetings, interviews and podcasts, where who spoke when matters, and for a YouTube video's transcript: pass its link and the audio itself is transcribed, so a video without captions works too. For a short clip's word timings use stt; for caption files use subtitle. Cost: 3 credits, charged only when a call succeeds."
+parameters:
+- name: audio_url
+  type: string
+  required: true
+  label:
+    en_US: "Audio or video URL"
+  human_description:
+    en_US: "URL to an audio or video file, or a YouTube video link."
+  llm_description: "URL to an audio or video file, or a YouTube video link."
+  form: llm
+  placeholder:
+    en_US: "e.g. https://example.com/meeting.mp3"
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: "Language"
+  human_description:
+    en_US: "Language code."
+  llm_description: "Language code."
+  form: llm
+  default: "en"
+- name: speaker_labels
+  type: boolean
+  required: false
+  label:
+    en_US: "Speaker labels"
+  human_description:
+    en_US: "Enable speaker diarization."
+  llm_description: "Enable speaker diarization."
+  form: llm
+  default: true
+output_schema:
+  type: object
+  properties:
+    transcript:
+      type: string
+    confidence:
+      type: number
+    language:
+      type: string
+    duration_seconds:
+      type: number
+    word_count:
+      type: number
+    speaker_count:
+      type: number
+    utterances:
+      type: array
+extra:
+  python:
+    source: tools/transcribe_audio.py

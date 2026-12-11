@@ -1,0 +1,37 @@
+version: 0.1.0
+type: plugin
+author: suprsonic
+name: suprsonic
+label:
+  en_US: Suprsonic
+description:
+  en_US: "One API key for Google search (web, News, Shopping, Maps places and reviews), web scraping, screenshots, research reports, company enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, image generation, text to speech and transcription. Pay per call in credits; no subscription."
+icon: icon.png
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/suprsonic.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.7.0
+created_at: 2026-12-11T09:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/founden-bot/suprsonic-dify-plugin
+contact: support@suprsonic.ai
+network:
+  domains:
+    - suprsonic.ai
+verified: false
+tags:
+  - search
+  - business
+  - image

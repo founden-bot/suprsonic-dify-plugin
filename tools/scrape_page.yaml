@@ -1,0 +1,118 @@
+identity:
+  name: scrape_page
+  author: suprsonic
+  label:
+    en_US: "Scrape a web page"
+description:
+  human:
+    en_US: "Read a web page as clean Markdown or HTML, with its title, description and links."
+  llm: "Extract content from any URL: a fast direct fetch, full JS rendering, or anti-bot proxies for sites that block scrapers. Returns the page's content in the chosen format (Markdown by default) with its title, description and links, and when the page was read (metadata.read_at). Use when you have a URL and need what the page says. Start with fast; use standard for pages that need JavaScript and thorough only for sites that block scrapers. To pull specific fields into JSON use documents; to see the page as an image use screenshot. Cost: fast 1 credit, standard 2 credits, thorough 5 credits, charged only when a call succeeds. From a prepaid balance: fast $1 (standard's $5 for a page that only reads once rendered), standard $5, thorough $25 per 1,000 calls."
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: "Url"
+  human_description:
+    en_US: "URL to scrape."
+  llm_description: "URL to scrape."
+  form: llm
+  placeholder:
+    en_US: "e.g. https://example.com/pricing"
+- name: output
+  type: select
+  required: false
+  label:
+    en_US: "Output"
+  human_description:
+    en_US: "Content format."
+  llm_description: "Content format."
+  form: llm
+  default: "markdown"
+  options:
+  - value: "markdown"
+    label:
+      en_US: "Markdown"
+  - value: "html"
+    label:
+      en_US: "HTML"
+  - value: "raw_html"
+    label:
+      en_US: "Raw HTML"
+- name: wait_for
+  type: string
+  required: false
+  label:
+    en_US: "Wait for selector"
+  human_description:
+    en_US: "CSS selector to wait for (standard and thorough modes)."
+  llm_description: "CSS selector to wait for (standard and thorough modes)."
+  form: llm
+  placeholder:
+    en_US: "e.g. .pricing-table"
+- name: timeout
+  type: number
+  required: false
+  label:
+    en_US: "Timeout (seconds)"
+  human_description:
+    en_US: "Seconds the page may take to load (up to 55)."
+  llm_description: "Seconds the page may take to load (up to 55)."
+  form: llm
+  default: 30
+- name: main_content_only
+  type: boolean
+  required: false
+  label:
+    en_US: "Main content only"
+  human_description:
+    en_US: "Leave out the page's menus, header and footer (default true). Set false to keep them, such as a site-wide notice or the footer's contact details."
+  llm_description: "Leave out the page's menus, header and footer (default true). Set false to keep them, such as a site-wide notice or the footer's contact details."
+  form: llm
+  default: true
+- name: max_age
+  type: number
+  required: false
+  label:
+    en_US: "Max age (seconds)"
+  human_description:
+    en_US: "The oldest copy of this page, in seconds (up to 86400), you accept instead of a new read. Unset or 0, the page is read for your call. An answer from a copy says so (metadata.provider_used is cache) and costs 1 credit; metadata.read_at always says when the page was read."
+  llm_description: "The oldest copy of this page, in seconds (up to 86400), you accept instead of a new read. Unset or 0, the page is read for your call. An answer from a copy says so (metadata.provider_used is cache) and costs 1 credit; metadata.read_at always says when the page was read."
+  form: llm
+  placeholder:
+    en_US: "e.g. 3600"
+- name: mode
+  type: select
+  required: false
+  label:
+    en_US: "Mode"
+  human_description:
+    en_US: "Mode: fast (Raw HTTP, no JS. <1s), standard (Full JS rendering. 2-5s), thorough (Anti-bot proxies + JS rendering, waits for late scripts. 15-35s)."
+  llm_description: "Mode: fast (Raw HTTP, no JS. <1s), standard (Full JS rendering. 2-5s), thorough (Anti-bot proxies + JS rendering, waits for late scripts. 15-35s)."
+  form: llm
+  options:
+  - value: "fast"
+    label:
+      en_US: "Fast"
+  - value: "standard"
+    label:
+      en_US: "Standard"
+  - value: "thorough"
+    label:
+      en_US: "Thorough"
+output_schema:
+  type: object
+  properties:
+    content:
+      type: string
+    title:
+      type: string
+    description:
+      type: string
+    links:
+      type: array
+    screenshot_url:
+      type: string
+extra:
+  python:
+    source: tools/scrape_page.py

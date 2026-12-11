@@ -1,0 +1,68 @@
+identity:
+  name: text_to_speech
+  author: suprsonic
+  label:
+    en_US: "Text to speech"
+description:
+  human:
+    en_US: "Lifelike speech from text, as an MP3 file."
+  llm: "Convert text to natural speech using Deepgram Aura with ElevenLabs fallback. Returns the speech as base64 MP3 audio with its sample rate and bit rate (read from the audio itself) and the voice used. Use for spoken voice or narration, up to 2,000 characters a call. For sound effects or music use sound-generate. Cost: 2 credits, charged only when a call succeeds."
+parameters:
+- name: text
+  type: string
+  required: true
+  label:
+    en_US: "Text"
+  human_description:
+    en_US: "Text to convert (max 2000 chars)."
+  llm_description: "Text to convert (max 2000 chars)."
+  form: llm
+  placeholder:
+    en_US: "e.g. Hello, I am your AI assistant."
+- name: voice_model
+  type: string
+  required: false
+  label:
+    en_US: "Voice model"
+  human_description:
+    en_US: "Deepgram voice model ID."
+  llm_description: "Deepgram voice model ID."
+  form: llm
+  placeholder:
+    en_US: "e.g. aura-2-thalia-en"
+- name: provider
+  type: select
+  required: false
+  label:
+    en_US: "Provider"
+  human_description:
+    en_US: "TTS provider."
+  llm_description: "TTS provider."
+  form: llm
+  default: "auto"
+  options:
+  - value: "auto"
+    label:
+      en_US: "Auto"
+  - value: "deepgram"
+    label:
+      en_US: "Deepgram"
+  - value: "elevenlabs"
+    label:
+      en_US: "ElevenLabs"
+output_schema:
+  type: object
+  properties:
+    format:
+      type: string
+    sample_rate:
+      type: number
+    bit_rate:
+      type: number
+    text:
+      type: string
+    voice_model:
+      type: string
+extra:
+  python:
+    source: tools/text_to_speech.py
