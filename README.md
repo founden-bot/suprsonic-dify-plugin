@@ -58,6 +58,14 @@ When a key runs out of credits, the tool's error says so and links to the $9 pac
   `data_id` for its Google reviews.
 - A voice reply: **Text to speech** after an LLM node, returning an MP3 file.
 
+### Ready-to-import workflow templates
+
+Import any DSL file below in Dify Studio (**Create app > Import DSL file**), authorize the Suprsonic plugin with your key, and click **Run**:
+
+- [**Local Business Leads from Google Maps + AI Opening Lines**](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/templates/local-business-leads-google-maps.yml)
+- [**Competitor Watch: This Week's News and Search Presence Brief**](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/templates/competitor-watch-brief.yml)
+- [**Sales Call Recording to CRM Notes and a Follow-up Email**](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/templates/sales-call-to-crm-notes.yml)
+
 ## Privacy
 
 See [PRIVACY.md](PRIVACY.md). The plugin sends each tool's inputs to Suprsonic's API to answer that call and keeps
@@ -68,7 +76,3 @@ nothing itself.
 - Source: https://github.com/founden-bot/suprsonic-dify-plugin
 - API reference: https://suprsonic.ai/docs/api
 - Contact: support@suprsonic.ai
-
-## Usage terms
-
-Suprsonic API calls and outputs may be used inside your own products, apps, agents, and client workflows. Reselling raw API access is not permitted.
