@@ -73,3 +73,33 @@ when. One Suprsonic key runs it, at 3 credits a recording (Suprsonic.ai, this te
 6. Paste the notes into your CRM and send the follow-up.
 
 Example input: `https://dpgr.am/spacewalk.wav` (a 25-second public sample), `Training programs for astronaut candidates.`
+
+## YouTube & Podcast to Executive Brief, Voice Digest & Cover Image
+
+File: `youtube-podcast-to-voice-brief.yml` · Icon 🎙️ · Categories: marketing, media
+
+**Overview:** Transcribes any YouTube video or podcast audio URL with speaker labels, turns it into a concise 100-word spoken executive digest, generates an MP3 voiceover via Text to Speech, and creates a matching 16:9 cover image. Built for AI content studios, media agencies, and newsletter teams who want transcription, voice, and images on one Suprsonic API key and one credit balance.
+
+**Setup steps:**
+1. Import `youtube-podcast-to-voice-brief.yml` in Dify Studio (**Create app > Import DSL file**) and install the Suprsonic plugin when prompted.
+2. Create a Suprsonic API key at suprsonic.ai/get-api-key?utm_source=dify&utm_medium=template&utm_campaign=youtube-voice-brief (25 free credits once your email is confirmed).
+3. Open **Plugins > Suprsonic > Authorize** and paste your key.
+4. Pick your preferred chat model in the "Write executive brief and spoken script" node.
+5. Click **Run** with a YouTube or audio URL and target audience.
+
+Example input: `https://dpgr.am/spacewalk.wav`, `AI automation agency founders`
+
+## B2B Account Research: Company Data, Tech Stack & Verified Email
+
+File: `b2b-account-research-and-email-verify.yml` · Icon 🔍 · Categories: sales, operations
+
+**Overview:** Enriches any B2B domain with firmographics, inspects its live tech stack and DNS/WHOIS records, locates and verifies a decision-maker's work email, and writes a tailored account brief with two concrete outreach angles. Replaces Clearbit/People Data Labs, BuiltWith, Hunter, and ZeroBounce behind one Suprsonic API key.
+
+**Setup steps:**
+1. Import `b2b-account-research-and-email-verify.yml` in Dify Studio (**Create app > Import DSL file**) and install the Suprsonic plugin when prompted.
+2. Create a Suprsonic API key at suprsonic.ai/get-api-key?utm_source=dify&utm_medium=template&utm_campaign=b2b-account-research (25 free credits once your email is confirmed).
+3. Open **Plugins > Suprsonic > Authorize** and paste your key.
+4. Pick your preferred chat model in the "Write account research brief" node.
+5. Click **Run** with a target company domain, contact name, and your offer.
+
+Example input: `stripe.com`, `Patrick`, `Collison`, `Unified API credits replacing 4 separate web-data subscriptions.`

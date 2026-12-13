@@ -37,6 +37,10 @@ A call is charged only when it succeeds. Every tool returns its whole answer as 
 workflow variable; search, scrape, research and transcription also return their text for agents, and image, speech
 and screenshot tools return the file.
 
+## What Suprsonic credits buy (in plain English)
+
+One Suprsonic API key and one non-expiring credit balance pay for web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, website screenshots, tech stack lookups, and B2B company/email enrichment. Failed calls cost 0 credits.
+
 ## Credits
 
 Credits are bought once, with no subscription, and never expire:
@@ -65,6 +69,8 @@ Import any DSL file below in Dify Studio (**Create app > Import DSL file**), aut
 - [**Local Business Leads from Google Maps + AI Opening Lines**](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/templates/local-business-leads-google-maps.yml)
 - [**Competitor Watch: This Week's News and Search Presence Brief**](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/templates/competitor-watch-brief.yml)
 - [**Sales Call Recording to CRM Notes and a Follow-up Email**](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/templates/sales-call-to-crm-notes.yml)
+- [**YouTube & Podcast to Executive Brief, Voice Digest & Cover Image**](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/templates/youtube-podcast-to-voice-brief.yml)
+- [**B2B Account Research: Company Data, Tech Stack & Verified Email**](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/templates/b2b-account-research-and-email-verify.yml)
 
 ## Privacy
 
