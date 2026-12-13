@@ -1,0 +1,49 @@
+{
+  "benchmark_id": "website-tech-stack-whois-dns-api-benchmark-2026",
+  "title": "2026-2027 Website Tech Stack, WHOIS & DNS Intel API Benchmark (Suprsonic vs BuiltWith)",
+  "category": "Website Tech Stack & Domain Intel",
+  "measured_at_utc": "2026-12-13T01:45:00Z",
+  "suprsonic_endpoint": "POST https://suprsonic.ai/v1/sites/intel",
+  "live_measurement": {
+    "provider_response_time_ms": 4602,
+    "end_to_end_wall_ms": 6381,
+    "request_id": "req_e23c68a5a18947e3",
+    "credits_used": 2,
+    "failed_call_cost_usd": 0.0
+  },
+  "volume_pricing": "$2.00 / 1,000 tech-stack lookups ($1.00 / 1,000 WHOIS or DNS)",
+  "plain_english_credits": "One Suprsonic API key and one non-expiring credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
+  "comparison": [
+    {
+      "provider": "Suprsonic (/v1/sites/intel)",
+      "pricing_model": "Prepaid dollar balance ($25+) or packs",
+      "price_per_1k": "$2.00 / 1,000 tech-stack lookups",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (+ Company Enrich + Maps)"
+    },
+    {
+      "provider": "BuiltWith (API Starter, verified Dec 8)",
+      "pricing_model": "API credit subscription ($149 for 10,000)",
+      "price_per_1k": "$14.90 / 1,000 lookups",
+      "monthly_minimum": "$149 pack / tier",
+      "failed_call_cost": "Per-lookup deduction",
+      "unified_multimodal": "No (tech stack only)"
+    },
+    {
+      "provider": "Savings at 10,000 domain audits",
+      "pricing_model": "Suprsonic balance vs BuiltWith Starter",
+      "price_per_1k": "$20 vs $149",
+      "monthly_minimum": "Save $129 (86.6%)",
+      "failed_call_cost": "$0 on Suprsonic",
+      "unified_multimodal": "Drop-in BuiltWith route available"
+    }
+  ],
+  "links": {
+    "get_api_key": "https://suprsonic.ai/get-api-key?utm_source=benchmarks&utm_medium=github&utm_campaign=website-tech-stack-whois-dns-api-benchmark-2026",
+    "plans": "https://suprsonic.ai/plans?utm_source=benchmarks&utm_medium=github&utm_campaign=website-tech-stack-whois-dns-api-benchmark-2026",
+    "buy_99_pack": "https://suprsonic.ai/app/api?buy_pack=pro_99",
+    "buy_250_pack": "https://suprsonic.ai/app/api?buy_pack=volume_250",
+    "docs": "https://suprsonic.ai/docs/api"
+  }
+}

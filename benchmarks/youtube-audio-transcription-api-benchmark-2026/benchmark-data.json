@@ -1,0 +1,49 @@
+{
+  "benchmark_id": "youtube-audio-transcription-api-benchmark-2026",
+  "title": "2026-2027 Audio & YouTube Transcription API Benchmark (Speaker Labels & Timestamps)",
+  "category": "Audio & YouTube Transcription",
+  "measured_at_utc": "2026-12-13T01:45:00Z",
+  "suprsonic_endpoint": "POST https://suprsonic.ai/v1/speech/transcribe",
+  "live_measurement": {
+    "provider_response_time_ms": 928,
+    "end_to_end_wall_ms": 1894,
+    "request_id": "req_e23230b363834ed8",
+    "credits_used": 3,
+    "failed_call_cost_usd": 0.0
+  },
+  "volume_pricing": "3 credits per recording (MP3, WAV, M4A, MP4, or YouTube URL)",
+  "plain_english_credits": "One Suprsonic API key and one non-expiring credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
+  "comparison": [
+    {
+      "provider": "Suprsonic (/v1/speech/transcribe)",
+      "pricing_model": "Non-expiring packs ($9 / $29 / $99 / $250)",
+      "price_per_1k": "3 credits / call (direct audio OR YouTube URL)",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (+ Voice TTS + Scrape + Search)"
+    },
+    {
+      "provider": "DIY YouTube Downloader + Standalone STT",
+      "pricing_model": "Proxy/worker infra + per-minute STT key",
+      "price_per_1k": "Infra maintenance + $0.0043-$0.006/min",
+      "monthly_minimum": "$20-$100/mo infra + STT key",
+      "failed_call_cost": "Billed on proxy/worker failures",
+      "unified_multimodal": "No (2-3 separate services)"
+    },
+    {
+      "provider": "Dify & n8n Ready Templates",
+      "pricing_model": "1-click import with Suprsonic key",
+      "price_per_1k": "sales-call-to-crm-notes.yml / media-transcribe-brief.json",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (live on GitHub & Dify)"
+    }
+  ],
+  "links": {
+    "get_api_key": "https://suprsonic.ai/get-api-key?utm_source=benchmarks&utm_medium=github&utm_campaign=youtube-audio-transcription-api-benchmark-2026",
+    "plans": "https://suprsonic.ai/plans?utm_source=benchmarks&utm_medium=github&utm_campaign=youtube-audio-transcription-api-benchmark-2026",
+    "buy_99_pack": "https://suprsonic.ai/app/api?buy_pack=pro_99",
+    "buy_250_pack": "https://suprsonic.ai/app/api?buy_pack=volume_250",
+    "docs": "https://suprsonic.ai/docs/api"
+  }
+}

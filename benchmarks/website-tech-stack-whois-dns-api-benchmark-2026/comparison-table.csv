@@ -1,0 +1,4 @@
+provider,pricing_model,price_per_1k,monthly_minimum,failed_call_cost,unified_multimodal
+Suprsonic (/v1/sites/intel),Prepaid dollar balance ($25+) or packs,"$2.00 / 1,000 tech-stack lookups",$0,$0,Yes (+ Company Enrich + Maps)
+"BuiltWith (API Starter, verified Dec 8)","API credit subscription ($149 for 10,000)","$14.90 / 1,000 lookups",$149 pack / tier,Per-lookup deduction,No (tech stack only)
+"Savings at 10,000 domain audits",Suprsonic balance vs BuiltWith Starter,$20 vs $149,Save $129 (86.6%),$0 on Suprsonic,Drop-in BuiltWith route available

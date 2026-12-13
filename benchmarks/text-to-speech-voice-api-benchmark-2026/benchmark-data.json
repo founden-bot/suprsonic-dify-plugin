@@ -1,0 +1,49 @@
+{
+  "benchmark_id": "text-to-speech-voice-api-benchmark-2026",
+  "title": "2026-2027 Text-to-Speech & Voice AI API Benchmark (Unified Multimodal Key)",
+  "category": "Voice AI & Text-to-Speech (TTS)",
+  "measured_at_utc": "2026-12-13T01:45:00Z",
+  "suprsonic_endpoint": "POST https://suprsonic.ai/v1/speech/tts",
+  "live_measurement": {
+    "provider_response_time_ms": 5339,
+    "end_to_end_wall_ms": 6980,
+    "request_id": "req_81dd835068894b8e",
+    "credits_used": 2,
+    "failed_call_cost_usd": 0.0
+  },
+  "volume_pricing": "2 credits per MP3/WAV voice synthesis call",
+  "plain_english_credits": "One Suprsonic API key and one non-expiring credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
+  "comparison": [
+    {
+      "provider": "Suprsonic (/v1/speech/tts)",
+      "pricing_model": "Non-expiring credit packs ($9 to $2,500)",
+      "price_per_1k": "2 credits / call (MP3 or WAV, auto failover)",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (+ STT + SFX + Web + Images)"
+    },
+    {
+      "provider": "Standalone Voice SaaS Plans",
+      "pricing_model": "Monthly character-quota subscription",
+      "price_per_1k": "Unused monthly characters expire",
+      "monthly_minimum": "$22 to $99 / mo",
+      "failed_call_cost": "Characters billed on retries",
+      "unified_multimodal": "No (voice only)"
+    },
+    {
+      "provider": "Pipecat + Dify Ready Workflows",
+      "pricing_model": "pipecat-suprsonic (PyPI) & Dify plugin",
+      "price_per_1k": "youtube-podcast-to-voice-brief.yml",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (same key)"
+    }
+  ],
+  "links": {
+    "get_api_key": "https://suprsonic.ai/get-api-key?utm_source=benchmarks&utm_medium=github&utm_campaign=text-to-speech-voice-api-benchmark-2026",
+    "plans": "https://suprsonic.ai/plans?utm_source=benchmarks&utm_medium=github&utm_campaign=text-to-speech-voice-api-benchmark-2026",
+    "buy_99_pack": "https://suprsonic.ai/app/api?buy_pack=pro_99",
+    "buy_250_pack": "https://suprsonic.ai/app/api?buy_pack=volume_250",
+    "docs": "https://suprsonic.ai/docs/api"
+  }
+}

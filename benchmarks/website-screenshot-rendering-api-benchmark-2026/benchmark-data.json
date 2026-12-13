@@ -1,0 +1,49 @@
+{
+  "benchmark_id": "website-screenshot-rendering-api-benchmark-2026",
+  "title": "2026-2027 Website Screenshot Rendering API Benchmark (PNG & Full-Page Capture)",
+  "category": "Headless Browser Screenshots",
+  "measured_at_utc": "2026-12-13T01:45:00Z",
+  "suprsonic_endpoint": "POST https://suprsonic.ai/v1/screenshot",
+  "live_measurement": {
+    "provider_response_time_ms": 4735,
+    "end_to_end_wall_ms": 6404,
+    "request_id": "req_4a91354a45344859",
+    "credits_used": 1,
+    "failed_call_cost_usd": 0.0
+  },
+  "volume_pricing": "1 credit per PNG/JPEG screenshot (viewport or full-page)",
+  "plain_english_credits": "One Suprsonic API key and one non-expiring credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
+  "comparison": [
+    {
+      "provider": "Suprsonic (/v1/screenshot)",
+      "pricing_model": "Non-expiring packs ($9 to $2,500)",
+      "price_per_1k": "1 credit / screenshot (~$9-$18 per 1k on packs)",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (+ Scrape + Site Intel + Vision)"
+    },
+    {
+      "provider": "Standalone Screenshot SaaS APIs",
+      "pricing_model": "Monthly screenshot quota subscription",
+      "price_per_1k": "$10 to $29 / 1,000 (unused quota expires)",
+      "monthly_minimum": "$17 to $49 / mo",
+      "failed_call_cost": "Billed on load timeout on some plans",
+      "unified_multimodal": "No (screenshots only)"
+    },
+    {
+      "provider": "n8n Competitor Page Monitor Template",
+      "pricing_model": "Scrape + Screenshot + Site Intel in 1 flow",
+      "price_per_1k": "competitor-page-monitor.json",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (live on npm & GitHub)"
+    }
+  ],
+  "links": {
+    "get_api_key": "https://suprsonic.ai/get-api-key?utm_source=benchmarks&utm_medium=github&utm_campaign=website-screenshot-rendering-api-benchmark-2026",
+    "plans": "https://suprsonic.ai/plans?utm_source=benchmarks&utm_medium=github&utm_campaign=website-screenshot-rendering-api-benchmark-2026",
+    "buy_99_pack": "https://suprsonic.ai/app/api?buy_pack=pro_99",
+    "buy_250_pack": "https://suprsonic.ai/app/api?buy_pack=volume_250",
+    "docs": "https://suprsonic.ai/docs/api"
+  }
+}

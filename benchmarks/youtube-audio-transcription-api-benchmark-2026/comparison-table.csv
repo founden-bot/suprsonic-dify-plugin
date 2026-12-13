@@ -1,0 +1,4 @@
+provider,pricing_model,price_per_1k,monthly_minimum,failed_call_cost,unified_multimodal
+Suprsonic (/v1/speech/transcribe),Non-expiring packs ($9 / $29 / $99 / $250),3 credits / call (direct audio OR YouTube URL),$0,$0,Yes (+ Voice TTS + Scrape + Search)
+DIY YouTube Downloader + Standalone STT,Proxy/worker infra + per-minute STT key,Infra maintenance + $0.0043-$0.006/min,$20-$100/mo infra + STT key,Billed on proxy/worker failures,No (2-3 separate services)
+Dify & n8n Ready Templates,1-click import with Suprsonic key,sales-call-to-crm-notes.yml / media-transcribe-brief.json,$0,$0,Yes (live on GitHub & Dify)

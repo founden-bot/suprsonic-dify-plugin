@@ -1,0 +1,4 @@
+provider,pricing_model,price_per_1k,monthly_minimum,failed_call_cost,unified_multimodal
+Suprsonic (/v1/speech/tts),"Non-expiring credit packs ($9 to $2,500)","2 credits / call (MP3 or WAV, auto failover)",$0,$0,Yes (+ STT + SFX + Web + Images)
+Standalone Voice SaaS Plans,Monthly character-quota subscription,Unused monthly characters expire,$22 to $99 / mo,Characters billed on retries,No (voice only)
+Pipecat + Dify Ready Workflows,pipecat-suprsonic (PyPI) & Dify plugin,youtube-podcast-to-voice-brief.yml,$0,$0,Yes (same key)

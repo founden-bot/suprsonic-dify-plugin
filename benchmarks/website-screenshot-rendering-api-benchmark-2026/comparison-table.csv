@@ -1,0 +1,4 @@
+provider,pricing_model,price_per_1k,monthly_minimum,failed_call_cost,unified_multimodal
+Suprsonic (/v1/screenshot),"Non-expiring packs ($9 to $2,500)",1 credit / screenshot (~$9-$18 per 1k on packs),$0,$0,Yes (+ Scrape + Site Intel + Vision)
+Standalone Screenshot SaaS APIs,Monthly screenshot quota subscription,"$10 to $29 / 1,000 (unused quota expires)",$17 to $49 / mo,Billed on load timeout on some plans,No (screenshots only)
+n8n Competitor Page Monitor Template,Scrape + Screenshot + Site Intel in 1 flow,competitor-page-monitor.json,$0,$0,Yes (live on npm & GitHub)
