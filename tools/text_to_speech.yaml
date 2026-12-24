@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Lifelike speech from text, as an MP3 file."
-  llm: "Convert text to natural speech using Deepgram Aura with ElevenLabs fallback. Returns the speech as base64 MP3 audio with its sample rate and bit rate (read from the audio itself) and the voice used. Use for spoken voice or narration, up to 2,000 characters a call. For sound effects or music use sound-generate. Cost: 2 credits, charged only when a call succeeds."
+  llm: "Convert text to natural speech using Deepgram Aura with ElevenLabs fallback. Returns the speech as base64 audio (MP3, or raw 16-bit mono PCM with encoding linear16) with its format, sample rate and bit rate and the voice used. Use for spoken voice or narration, up to 2,000 characters a call; a voice agent asks for encoding linear16 to play the audio as it is. For sound effects or music use sound-generate. Cost: 2 credits, charged only when a call succeeds."
 parameters:
 - name: text
   type: string
@@ -50,6 +50,33 @@ parameters:
   - value: "elevenlabs"
     label:
       en_US: "ElevenLabs"
+- name: encoding
+  type: select
+  required: false
+  label:
+    en_US: "Encoding"
+  human_description:
+    en_US: "Audio encoding: mp3, or linear16 (raw 16-bit mono PCM, what voice pipelines play without decoding)."
+  llm_description: "Audio encoding: mp3, or linear16 (raw 16-bit mono PCM, what voice pipelines play without decoding)."
+  form: llm
+  default: "mp3"
+  options:
+  - value: "mp3"
+    label:
+      en_US: "MP3"
+  - value: "linear16"
+    label:
+      en_US: "Raw PCM (linear16)"
+- name: sample_rate
+  type: number
+  required: false
+  label:
+    en_US: "Sample rate"
+  human_description:
+    en_US: "Sample rate of linear16 audio: 8000, 16000 or 24000 Hz."
+  llm_description: "Sample rate of linear16 audio: 8000, 16000 or 24000 Hz."
+  form: llm
+  default: 24000
 output_schema:
   type: object
   properties:

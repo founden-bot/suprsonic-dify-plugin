@@ -1,11 +1,11 @@
-version: 0.1.0
+version: 0.1.1
 type: plugin
 author: suprsonic
 name: suprsonic
 label:
   en_US: Suprsonic
 description:
-  en_US: "One API key for Google search (web, News, Shopping, Maps places and reviews), web scraping, screenshots, research reports, company enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, image generation, text to speech and transcription. Pay per call in credits; no subscription."
+  en_US: "One API key for Google search (web, News, Shopping, Maps places and reviews), web scraping, screenshots, research reports, company enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, image generation, text to speech, and transcripts of YouTube, TikTok and other video links or audio files. Pay per call in credits; no subscription."
 icon: icon.png
 resource:
   memory: 268435456

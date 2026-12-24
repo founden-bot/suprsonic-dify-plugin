@@ -75,14 +75,19 @@ def _detail(error: Any) -> str:
 
 def _refusal(status: int, raw: bytes) -> str:
     try:
-        error = json.loads(raw or b"{}").get("error")
+        body = json.loads(raw or b"{}")
+        # A refusal before the call ran (the key, the credits, the rate limit) stands under `detail`.
+        error = body.get("error") or body.get("detail")
     except (ValueError, AttributeError):
         error = None
     said = _detail(error)
     if status == 401:
         return f"Suprsonic did not accept this API key. Create one at {KEY_URL} and save it in the plugin's authorization."
     if status == 402:
-        return (
+        # The API's own words for the person, whose link opens the checkout without signing in, or asks them to confirm
+        # their email when their free credits wait for that.
+        told = error.get("tell_user") if isinstance(error, dict) else None
+        return str(told) if told else (
             f"{said or 'This Suprsonic account is out of credits.'} "
             f"Add credits once, no subscription (packs from $9, they never expire): {TOP_UP_URL}"
         )

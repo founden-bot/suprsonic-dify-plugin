@@ -60,6 +60,18 @@ def test_out_of_credits_links_the_pack():
     assert TOP_UP_URL in words and "$9" in words
 
 
+def test_out_of_credits_says_what_the_api_says_to_the_person():
+    told = "Your Suprsonic account ran out of credits. $9 buys 500 credits once: https://suprsonic.ai/api/subscription/pack-pay/x"
+    refusal = {"detail": {"title": "Insufficient Suprsonic API credits", "status": 402, "tell_user": told}}
+    assert _refusal(402, json.dumps(refusal).encode()) == told
+
+
+def test_a_refusal_before_the_call_keeps_its_reason():
+    refusal = {"detail": {"title": "Rate limited", "detail": "10 calls a second"}}
+    assert _refusal(429, json.dumps(refusal).encode()) == "Rate limited: 10 calls a second"
+    assert "402" not in _refusal(500, b"[]")
+
+
 def test_arguments_drop_empty_and_whole_numbers():
     assert runner.arguments({"a": "", "b": None, "c": 3.0, "d": " x "}) == {"c": 3, "d": "x"}
 
@@ -73,6 +85,36 @@ def run(tool: str, params: dict) -> list:
     instance = cls(runtime=ToolRuntime(credentials={"api_key": KEY}, user_id="test", session_id="test"),
                    session=FakeSession())  # type: ignore[arg-type]
     return list(instance._invoke(params))
+
+
+class Answers:
+    """A client whose calls answer these in turn, and which counts them."""
+
+    def __init__(self, *answers: dict):
+        self.answers, self.asked = list(answers), []
+
+    def call(self, method: str, path: str, body: dict) -> dict:
+        self.asked.append(body)
+        return self.answers.pop(0) if len(self.answers) > 1 else dict(self.answers[0])
+
+
+def test_a_video_still_being_fetched_is_waited_for(monkeypatch):
+    slept = []
+    monkeypatch.setattr(runner.time, "sleep", slept.append)
+    client = Answers({"status": "processing", "retry_after_seconds": 12}, {"status": "processing"}, {"transcript": "Hi."})
+    body = {"audio_url": "https://www.youtube.com/watch?v=x"}
+    assert runner.finished(client, "POST", "/v1/audio/transcribe", body) == {"transcript": "Hi."}
+    assert slept == [12.0, 15.0] and client.asked == [body] * 3
+
+
+def test_a_video_that_takes_too_long_says_to_run_it_again(monkeypatch):
+    now = [0.0]
+    monkeypatch.setattr(runner.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(runner.time, "sleep", lambda s: now.__setitem__(0, now[0] + s))
+    client = Answers({"status": "processing", "retry_after_seconds": 20})
+    with pytest.raises(ApiError, match="Run this step again"):
+        runner.finished(client, "POST", "/v1/audio/transcribe", {})
+    assert now[0] <= runner.WAIT_SECONDS and len(client.asked) == 22
 
 
 live = pytest.mark.skipif(not KEY, reason="SUPRSONIC_API_KEY not set")
@@ -99,6 +141,7 @@ def test_live_bad_key_is_refused():
     ("screenshot", {"url": "https://example.com"}, "image"),
     ("generate_image", {"prompt": "A minimal blue circle on a white background", "image_size": "512px"}, "blob"),
     ("text_to_speech", {"text": "Hello from Suprsonic in Dify."}, "blob"),
+    ("transcribe_audio", {"audio_url": "https://www.youtube.com/watch?v=jNQXAC9IVRw"}, "text"),
 ])
 def test_live_tool(tool, params, expect):
     messages = run(tool, params)

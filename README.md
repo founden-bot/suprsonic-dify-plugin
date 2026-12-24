@@ -1,6 +1,6 @@
 # Suprsonic for Dify
 
-One API key for Google search (web, News, Shopping, Maps places and reviews), web scraping, screenshots, research reports, company enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, image generation, text to speech and transcription. Pay per call in credits; no subscription.
+One API key for Google search (web, News, Shopping, Maps places and reviews), web scraping, screenshots, research reports, company enrichment, work email finding and verification, phone validation, website tech stack and WHOIS, image generation, text to speech, and transcripts of YouTube, TikTok and other video links or audio files. Pay per call in credits; no subscription.
 
 Suprsonic is one account over the providers behind each capability (Google results, scrapers, enrichment data, voice
 and image models), so a Dify agent or workflow gets search, scraping, enrichment, voice and images with one key and one
@@ -31,7 +31,7 @@ Connection requirements: the plugin calls `https://suprsonic.ai` over HTTPS only
 | Website tech stack and WHOIS | A website's technology stack, WHOIS, DNS, SSL and hosting, from its domain. | overview 2 credits, whois 1 credit, dns 1 credit, tech-stack 2 credits, security 2 credits, subdomains 2 credits |
 | Generate an image | An image from a text prompt, as a file. | 512px 1 credit, 1K 2 credits, 2K 3 credits, 4K 5 credits |
 | Text to speech | Lifelike speech from text, as an MP3 file. | 2 credits |
-| Transcribe audio or a video link | The transcript of an audio file or a YouTube link, with timestamps and speakers. | 3 credits |
+| Transcribe audio or a video link | The transcript of a YouTube, TikTok, Instagram, X or Facebook video from its link, or of an audio or video file, with timestamps and speakers. | 3 credits for the first 10 minutes of sound, then 1 per 2 minutes |
 
 A call is charged only when it succeeds. Every tool returns its whole answer as JSON and each top-level field as a
 workflow variable; search, scrape, research and transcription also return their text for agents, and image, speech
@@ -61,6 +61,8 @@ When a key runs out of credits, the tool's error says so and links to the $9 pac
 - Local business research: **Web search** with vertical `maps` for places, then vertical `reviews` with a place's
   `data_id` for its Google reviews.
 - A voice reply: **Text to speech** after an LLM node, returning an MP3 file.
+- A video summary: **Transcribe audio or a video link** with a YouTube or TikTok link, then an LLM node. The step waits
+  until the transcript is there.
 
 ### Ready-to-import workflow templates
 

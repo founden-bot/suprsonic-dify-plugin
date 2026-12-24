@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "Google results (web, News, Scholar, Shopping, Maps places and reviews) or a written answer with its sources."
-  llm: "Search the web for AI-synthesized answers, raw Google results or both: the web, News, Scholar, Shopping, and Google Maps places with their reviews. Returns, by mode: serp the organic results (title, url, snippet, position, and the displayed link, date and sitelinks where Google shows them) with the page's People also ask questions, related searches, answer box, top stories and knowledge graph; ai a written answer with the URLs it cites; deep both. With vertical news, scholar or shopping the results are Google's News tab (date and publisher), Google Scholar's papers (publication line, year, citations, versions and a PDF link where Scholar has one) or Google Shopping's products (store, price, rating and product id); with maps Google Maps' places, 20 a page (address, coordinates, rating, phone, website, hours, and Google's place_id, data_id and cid), with the map centre (ll) to read the next page around; with reviews one place's Google reviews, 20 a page (rating, date, text, likes, reviewer, photos and the owner's response), with the next_page_token of the page after. Use for current facts, news and finding pages. To read one page in full use scrape; for a report built from many sources use research. Cost: serp 1 credit, ai 2 credits, deep 3 credits, charged only when a call succeeds. Options change it: vertical \"maps\" +1. From a prepaid balance: serp $3, ai $15, deep $18 per 1,000 calls."
+  llm: "Search the web for AI-synthesized answers, raw Google results or both: the web, News, Scholar, Shopping, and Google Maps places with their reviews. Returns, by mode: serp Google's organic results (title, url, snippet, position, date, sitelinks) with People also ask, related searches, answer box, top stories and knowledge graph; ai a written answer citing its URLs; deep both. Vertical news, scholar or shopping: Google News (date, publisher), Scholar papers (year, citations, PDF link) or Shopping products (store, price, rating); maps: Google Maps places, 20 a page (address, coordinates, rating, phone, website, hours, place_id, data_id, cid), paged with ll; reviews: one place's reviews, 20 a page (rating, date, text, owner's response), paged with next_page_token. Use for current facts, news and finding pages. To read one page in full use scrape; for a report built from many sources use research. Cost: serp 1 credit, ai 2 credits, deep 3 credits, charged only when a call succeeds. Options change it: vertical \"maps\" +1. From a prepaid balance: serp $3, ai $15, deep $18 per 1,000 calls."
 parameters:
 - name: query
   type: string
@@ -99,8 +99,8 @@ parameters:
   label:
     en_US: "Vertical"
   human_description:
-    en_US: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode, 2 credits) or one place's Google reviews (serp mode). The ai mode reads the web only."
-  llm_description: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode, 2 credits) or one place's Google reviews (serp mode). The ai mode reads the web only."
+    en_US: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode) or one place's Google reviews (serp mode). The ai mode reads the web only."
+  llm_description: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode) or one place's Google reviews (serp mode). The ai mode reads the web only."
   form: llm
   default: "web"
   options:

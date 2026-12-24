@@ -5,8 +5,8 @@ identity:
     en_US: "Transcribe audio or a video link"
 description:
   human:
-    en_US: "The transcript of an audio file or a YouTube link, with timestamps and speakers."
-  llm: "Transcribe audio, video or a YouTube link with speaker diarization and timestamps. Returns the full transcript with its confidence, language, duration, word and speaker counts, and the utterances, each with its speaker and start and end time. Use for meetings, interviews and podcasts, where who spoke when matters, and for a YouTube video's transcript: pass its link and the audio itself is transcribed, so a video without captions works too. For a short clip's word timings use stt; for caption files use subtitle. Cost: 3 credits, charged only when a call succeeds."
+    en_US: "The transcript of a YouTube, TikTok, Instagram, X or Facebook video from its link, or of an audio or video file, with timestamps and speakers."
+  llm: "Get the transcript of a YouTube, TikTok, Instagram, X or Facebook video from its link, or of any audio or video file, with speakers and timestamps. Returns the full transcript with its confidence, language, duration, word and speaker counts, the video's title, and the first 100 utterances with speakers and times (by_speaker gives them for the whole recording). While a video's sound is still being fetched it answers status processing with retry_after_seconds: send the same request again, free, until the transcript comes. Use for meetings, interviews and podcasts, and for the transcript of a video: pass the link of the YouTube video or post itself, with no download first. The audio itself is transcribed, so a video without captions works too. For a short clip's word timings use stt; for caption files use subtitle; to see what a video shows as well use video-watch. Cost: 3 credits for the first 10 minutes of sound, then 1 per 2 minutes, charged only when a call succeeds."
 parameters:
 - name: audio_url
   type: string
@@ -14,8 +14,8 @@ parameters:
   label:
     en_US: "Audio or video URL"
   human_description:
-    en_US: "URL to an audio or video file, or a YouTube video link."
-  llm_description: "URL to an audio or video file, or a YouTube video link."
+    en_US: "URL to an audio or video file, or the link of a page that shows a video (YouTube and most other sites)."
+  llm_description: "URL to an audio or video file, or the link of a page that shows a video (YouTube and most other sites)."
   form: llm
   placeholder:
     en_US: "e.g. https://example.com/meeting.mp3"
@@ -25,10 +25,9 @@ parameters:
   label:
     en_US: "Language"
   human_description:
-    en_US: "Language code."
-  llm_description: "Language code."
+    en_US: "Language spoken, as a code such as en or pt-BR. Left out, it is recognized."
+  llm_description: "Language spoken, as a code such as en or pt-BR. Left out, it is recognized."
   form: llm
-  default: "en"
 - name: speaker_labels
   type: boolean
   required: false
@@ -39,6 +38,16 @@ parameters:
   llm_description: "Enable speaker diarization."
   form: llm
   default: true
+- name: by_speaker
+  type: boolean
+  required: false
+  label:
+    en_US: "By speaker"
+  human_description:
+    en_US: "Answer the transcript as lines, each with its time and speaker, for the whole recording, in place of the utterances. Best for a meeting or an interview."
+  llm_description: "Answer the transcript as lines, each with its time and speaker, for the whole recording, in place of the utterances. Best for a meeting or an interview."
+  form: llm
+  default: false
 output_schema:
   type: object
   properties:

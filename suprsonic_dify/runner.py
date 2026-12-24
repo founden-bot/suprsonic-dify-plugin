@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import json
+import time
 from collections.abc import Generator, Mapping
 from typing import Any, ClassVar
 
@@ -35,6 +36,9 @@ MIME = {
 }
 # How many search results the text an agent reads lists.
 TEXT_RESULTS = 10
+# How long a call waits for a video whose sound is still being fetched before it says so. Dify ends a tool call at 600
+# seconds, and the last question may take as long as the client waits for one answer (120), so this leaves room for both.
+WAIT_SECONDS = 420
 
 
 class SuprsonicError(Exception):
@@ -50,7 +54,7 @@ class SuprsonicTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         client = SuprsonicClient(str(self.runtime.credentials.get("api_key") or ""))
         try:
-            data = client.call(self.method, self.path, arguments(tool_parameters))
+            data = finished(client, self.method, self.path, arguments(tool_parameters))
         except ApiError as exc:
             raise SuprsonicError(str(exc)) from None
 
@@ -70,6 +74,24 @@ class SuprsonicTool(Tool):
         yield self.create_json_message(data)
         for name, value in data.items():
             yield self.create_variable_message(name, value)
+
+
+def finished(client: SuprsonicClient, method: str, path: str, body: dict[str, Any]) -> dict[str, Any]:
+    """The finished answer of one call. While a video's sound is still being fetched the API answers `processing` and
+    asks for the same request again, which is free: a workflow's next step needs the transcript, so the wait is here."""
+    until = time.monotonic() + WAIT_SECONDS
+    while True:
+        data = client.call(method, path, body)
+        if data.get("status") != "processing":
+            return data
+        after = data.get("retry_after_seconds")
+        pause = float(after) if isinstance(after, (int, float)) and after > 0 else 15.0
+        if time.monotonic() + pause > until:
+            raise ApiError(
+                "The video's sound is still being fetched. Run this step again in a few minutes: it goes on from where "
+                "it is, and nothing is charged until the transcript is there."
+            )
+        time.sleep(pause)
 
 
 def arguments(params: Mapping[str, Any]) -> dict[str, Any]:

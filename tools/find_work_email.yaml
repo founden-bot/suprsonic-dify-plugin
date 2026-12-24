@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "A person's work email from their name and company domain, with its confidence and verification status."
-  llm: "Find verified professional email addresses by name and company domain. Returns the address with its confidence (0 to 1) and verification status. An address that delivers but carries nothing of the person's surname (a first-name address such as laura@, which can be anyone's of that first name there) is `owner_unconfirmed`, with a note, and costs nothing: confirm whose it is before writing to it. Use to find a named person's work email at a company. To check an address you already have use email-verify; for the person's background use profiles. Cost: 2 credits, charged only when a call succeeds. From a prepaid balance: $40 per 1,000 calls."
+  llm: "Find verified professional email addresses by name and company domain, waterfalling Icypeas and Findymail for higher coverage. Returns the address with its confidence (0 to 1) and verification status. An address that delivers but carries nothing of the person's surname (a first-name address such as laura@, which can be anyone's of that first name there) is `owner_unconfirmed`, with a note, and costs nothing: confirm whose it is before writing to it. Use to find a named person's work email at a company. To check an address you already have use email-verify; for the person's background use profiles. Cost: 2 credits, charged only when a call succeeds. From a prepaid balance: $40 per 1,000 calls."
 parameters:
 - name: first_name
   type: string
@@ -52,6 +52,17 @@ parameters:
   form: llm
   placeholder:
     en_US: "e.g. Acme Corp"
+- name: providers
+  type: string
+  required: false
+  label:
+    en_US: "Providers"
+  human_description:
+    en_US: "Optional ordered list of providers to try (icypeas, findymail). Omit to run the default waterfall (icypeas, then findymail)."
+  llm_description: "Optional ordered list of providers to try (icypeas, findymail). Omit to run the default waterfall (icypeas, then findymail)."
+  form: llm
+  placeholder:
+    en_US: "e.g. [\"findymail\"]"
 output_schema:
   type: object
   properties:
