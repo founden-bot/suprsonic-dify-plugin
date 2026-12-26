@@ -32,6 +32,10 @@ Connection requirements: the plugin calls `https://suprsonic.ai` over HTTPS only
 | Generate an image | An image from a text prompt, as a file. | 512px 1 credit, 1K 2 credits, 2K 3 credits, 4K 5 credits |
 | Text to speech | Lifelike speech from text, as an MP3 file. | 2 credits |
 | Transcribe audio or a video link | The transcript of a YouTube, TikTok, Instagram, X or Facebook video from its link, or of an audio or video file, with timestamps and speakers. | 3 credits for the first 10 minutes of sound, then 1 per 2 minutes |
+| Video metadata and captions | Read YouTube or TikTok video details, clean captions with timestamps, or list a channel/playlist from a server without datacenter IP blocks. | 1 credit |
+| Watch a video (frames and transcript) | Extract timestamped visual contact-sheet frames and full spoken transcript from a YouTube, TikTok, Instagram, Facebook, or X link on cloud servers. | 5 credits |
+| Generate SRT or VTT subtitles | Generate timestamped SRT or WebVTT subtitle files from a public video or audio URL. | 2 credits for the first 10 minutes of sound, then 1 per 2 minutes |
+| Ad creative breakdown | Break down a TikTok, Instagram Reel, or YouTube ad into hooks, full script, pacing metrics, and scene-by-scene storyboards. | 8 credits |
 
 A call is charged only when it succeeds. Every tool returns its whole answer as JSON and each top-level field as a
 workflow variable; search, scrape, research and transcription also return their text for agents, and image, speech
@@ -84,49 +88,3 @@ nothing itself.
 - Source: https://github.com/founden-bot/suprsonic-dify-plugin
 - API reference: https://suprsonic.ai/docs/api
 - Contact: support@suprsonic.ai
-
-## 2026-2027 Open-Web API Benchmarks (Datasets & PDF Reports)
-
-Live-measured 2026-2027 latency, pricing, and stack-consolidation benchmark packages (JSON datasets, CSV tables, reproducible Python scripts, and house-styled PDF reports):
-
-- [**2026-2027 Audio & YouTube Transcription API Benchmark (Speaker Labels & Timestamps)**](https://github.com/founden-bot/suprsonic-dify-plugin/tree/main/benchmarks/youtube-audio-transcription-api-benchmark-2026) ([PDF Report](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/benchmarks/youtube-audio-transcription-api-benchmark-2026/youtube-audio-transcription-api-benchmark-2026.pdf) | [JSON Dataset](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/benchmarks/youtube-audio-transcription-api-benchmark-2026/benchmark-data.json))
-- [**2026-2027 Text-to-Speech & Voice AI API Benchmark (Unified Multimodal Key)**](https://github.com/founden-bot/suprsonic-dify-plugin/tree/main/benchmarks/text-to-speech-voice-api-benchmark-2026) ([PDF Report](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/benchmarks/text-to-speech-voice-api-benchmark-2026/text-to-speech-voice-api-benchmark-2026.pdf) | [JSON Dataset](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/benchmarks/text-to-speech-voice-api-benchmark-2026/benchmark-data.json))
-- [**2026-2027 Website Tech Stack, WHOIS & DNS Intel API Benchmark (Suprsonic vs BuiltWith)**](https://github.com/founden-bot/suprsonic-dify-plugin/tree/main/benchmarks/website-tech-stack-whois-dns-api-benchmark-2026) ([PDF Report](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/benchmarks/website-tech-stack-whois-dns-api-benchmark-2026/website-tech-stack-whois-dns-api-benchmark-2026.pdf) | [JSON Dataset](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/benchmarks/website-tech-stack-whois-dns-api-benchmark-2026/benchmark-data.json))
-- [**2026-2027 Website Screenshot Rendering API Benchmark (PNG & Full-Page Capture)**](https://github.com/founden-bot/suprsonic-dify-plugin/tree/main/benchmarks/website-screenshot-rendering-api-benchmark-2026) ([PDF Report](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/benchmarks/website-screenshot-rendering-api-benchmark-2026/website-screenshot-rendering-api-benchmark-2026.pdf) | [JSON Dataset](https://github.com/founden-bot/suprsonic-dify-plugin/blob/main/benchmarks/website-screenshot-rendering-api-benchmark-2026/benchmark-data.json))
-
-## Keyless Pay-Per-Call (x402 & Stripe MPP)
-
-Need autonomous agents to call Suprsonic with zero signup and zero API keys? All 26 capabilities also accept per-call payments ($0.01 to $0.09/call) over HTTP 402 via x402 (Base USDC) and Stripe MPP (Tempo USDC.e): [suprsonic.ai/pay-per-call](https://suprsonic.ai/pay-per-call) | [OpenAPI](https://suprsonic.ai/openapi.json) | [.well-known/x402](https://suprsonic.ai/.well-known/x402).
-
-### Official Integrations & Agent Protocols
-- **Official n8n Verified Community Node** (approved for n8n Cloud and self-hosted): search **Suprsonic** (`n8n-nodes-suprsonic`) in n8n or download ready-to-import workflow JSON blueprints at [suprsonic.ai/integrations/n8n](https://suprsonic.ai/integrations/n8n).
-- **Official Make.com App** (approved and live across all Make zones): search **Suprsonic** in Make's scenario builder ([setup guide](https://suprsonic.ai/integrations/make)).
-- **Remote MCP Server**: `https://suprsonic.ai/v1/mcp` (OAuth 2.1 / API key; Official MCP Registry: `ai.suprsonic/mcp`).
-- **Keyless x402 / MPP MCP Server**: `POST https://suprsonic.ai/api/pay/mcp` (no signup or API key; `initialize` & `tools/list` free, unpaid `tools/call` returns HTTP 402 Base USDC / Tempo USDC.e).
-- **A2A v0.3 Agent Endpoint**: `https://suprsonic.ai/a2a` (`/.well-known/agent-card.json`, verified on A2A Registry & Agentry).
-- **26 Keyless HTTP 402 Endpoints**: `$0.01-$0.09/call` via x402 (Base USDC) and Stripe MPP ([catalog](https://suprsonic.ai/pay-per-call) | [x402 v2 Bazaar](https://suprsonic.ai/discovery/resources)).
-
-## Independent 2026 API Benchmarks (Live Production Telemetry)
-
-First-hand latency, completion rate, and cost-per-1,000 comparisons of Suprsonic alongside specialist APIs (updated December 2026):
-
-- [Best Video Download APIs in 2026: YouTube, TikTok, X](https://suprsonic.ai/articles/best-video-download-apis-2026) ([API page](https://suprsonic.ai/apis/video-download))
-- [How to Download YouTube, TikTok, Instagram, and Facebook Videos with an API (2026 Guide)](https://suprsonic.ai/articles/how-to-download-youtube-tiktok-facebook-videos-api-2026)
-- [How to Scrape JavaScript & Anti-Bot Websites to Markdown with an API (2026)](https://suprsonic.ai/articles/how-to-scrape-javascript-websites-to-markdown-api-2026)
-- [How to Verify Emails in Real Time & Bulk with a Pay-As-You-Go API (2026)](https://suprsonic.ai/articles/how-to-verify-emails-with-pay-as-you-go-api-2026)
-- [How to Search Google SERPs, News & Maps Places with a Pay-As-You-Go API (2026)](https://suprsonic.ai/articles/how-to-search-google-serps-and-maps-with-api-2026)
-- [Best Pay-As-You-Go Email Verification APIs (2026)](https://suprsonic.ai/articles/best-pay-as-you-go-email-verification-apis-2026) (99.0% completion across 24,402 calls, $6/1K prepaid, [API page](https://suprsonic.ai/apis/email-verify))
-- [Top 10 Screenshot APIs for AI Agents (2026)](https://suprsonic.ai/articles/top-10-screenshot-apis-for-ai-agents-2026) (96.8% completion, p50 4.9 s stealth failover, [API page](https://suprsonic.ai/apis/screenshot))
-- [Best Unified APIs for AI Agents in 2026 (One Key)](https://suprsonic.ai/articles/best-unified-apis-for-ai-agents-in-2026-one-key) (26 APIs + Hosted MCP + keyless x402)
-- [Best Web Search APIs for AI Agents (2026)](https://suprsonic.ai/articles/best-web-search-apis-for-ai-agents-2026) ($3/1K Google SERP, 99.7% completion, [API page](https://suprsonic.ai/apis/search))
-- [Top 10 Scraping APIs for AI Agents (2026)](https://suprsonic.ai/articles/top-10-scraping-apis-for-ai-agents-2026) ($1/1K Fast, $5/1K Standard JS, [API page](https://suprsonic.ai/apis/scrape))
-
-## Live Browser Tools, 17 Agent Skills & Workflow Templates (Suprsonic)
-
-Test every capability interactively in the browser or drop straight into Claude Code, Cursor, n8n, Make.com, or keyless x402 / Stripe MPP:
-
-- **All 28 Unified APIs & Free API Key (25 credits, no card):** [suprsonic.ai/apis](https://suprsonic.ai/apis) · [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key)
-- **Live Browser Tools (CSV/JSON export, $0 on failures):** [Deep Research](https://suprsonic.ai/deep-research) · [Structured JSON Extractor](https://suprsonic.ai/json-extractor) · [File Converter (17 formats)](https://suprsonic.ai/file-converter) · [People Enrichment](https://suprsonic.ai/people-enrichment) · [Company Enrichment](https://suprsonic.ai/company-enrichment) · [Google Maps Scraper](https://suprsonic.ai/google-maps-scraper) · [Invoice OCR](https://suprsonic.ai/invoice-parser) · [Background Remover](https://suprsonic.ai/background-remover) · [Text to Speech](https://suprsonic.ai/text-to-speech) · [AI Image Generator](https://suprsonic.ai/ai-image-generator) · [Sound Effects](https://suprsonic.ai/sound-effects-generator) · [Domain Checker](https://suprsonic.ai/domain-checker)
-- **17 Ready-to-Use Agent Skills (Claude Code / Cursor / Codex):** [github.com/founden-bot/suprsonic-skills](https://github.com/founden-bot/suprsonic-skills)
-- **12 Importable n8n Workflow Templates & Verified Node (`n8n-nodes-suprsonic`):** [github.com/founden-bot/n8n-suprsonic-workflows](https://github.com/founden-bot/n8n-suprsonic-workflows) · [suprsonic.ai/integrations/n8n](https://suprsonic.ai/integrations/n8n)
-- **20+ Interactive Hugging Face Spaces:** [huggingface.co/suprsonic](https://huggingface.co/suprsonic)
