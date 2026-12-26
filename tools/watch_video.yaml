@@ -1,0 +1,89 @@
+identity:
+  name: watch_video
+  author: suprsonic
+  label:
+    en_US: "Watch a video (frames and transcript)"
+description:
+  human:
+    en_US: "Extract timestamped visual contact-sheet frames and full spoken transcript from a YouTube, TikTok, Instagram, Facebook, or X link on cloud servers."
+  llm: "Let an AI assistant watch a YouTube, TikTok, Instagram, X or Facebook video, or one from 1,000+ other sites: pictures with their times, and a transcript. Returns sheets of up to 12 pictures each, in order, each with its time in its corner (image links valid for one hour; an MCP client is shown the sheets themselves), the same in words with the text on screen quoted (shown), the transcript with a time on every line, the spoken language, the title and the duration. One call watches up to 10 minutes; next_start_seconds then says where the next part starts. While the video is still being fetched it answers status processing with retry_after_seconds: send the same request again, free, until the pictures come. Use to see and hear what happens in a video: summarize it, find a moment, read what is on screen, or study an ad, a demo or a tutorial. For only what is said use transcribe; to get the file itself use video-download. Cost: 5 credits, charged only when a call succeeds."
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: "Url"
+  human_description:
+    en_US: "URL of the video or post containing a video."
+  llm_description: "URL of the video or post containing a video."
+  form: llm
+  placeholder:
+    en_US: "e.g. https://www.youtube.com/watch?v=jNQXAC9IVRw"
+- name: start_seconds
+  type: number
+  required: false
+  label:
+    en_US: "Start time (seconds)"
+  human_description:
+    en_US: "Where in the video to start, in seconds."
+  llm_description: "Where in the video to start, in seconds."
+  form: llm
+  default: 0
+- name: end_seconds
+  type: number
+  required: false
+  label:
+    en_US: "End time (seconds)"
+  human_description:
+    en_US: "Where to stop, in seconds. Left out, the call watches to the end of the video or 10 minutes on, whichever comes first."
+  llm_description: "Where to stop, in seconds. Left out, the call watches to the end of the video or 10 minutes on, whichever comes first."
+  form: llm
+- name: frames
+  type: number
+  required: false
+  label:
+    en_US: "Frames"
+  human_description:
+    en_US: "How many pictures to take, spread evenly over the part watched (1 to 48)."
+  llm_description: "How many pictures to take, spread evenly over the part watched (1 to 48)."
+  form: llm
+  default: 24
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: "Language"
+  human_description:
+    en_US: "Language spoken, as a code such as en or pt-BR. Left out, it is recognized."
+  llm_description: "Language spoken, as a code such as en or pt-BR. Left out, it is recognized."
+  form: llm
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+    title:
+      type: string
+    thumbnail_url:
+      type: string
+    duration_seconds:
+      type: number
+    start_seconds:
+      type: number
+    end_seconds:
+      type: number
+    sheets:
+      type: array
+    shown:
+      type: string
+    transcript:
+      type: string
+    language:
+      type: string
+    expires_at:
+      type: string
+    how_to_read:
+      type: string
+extra:
+  python:
+    source: tools/watch_video.py
