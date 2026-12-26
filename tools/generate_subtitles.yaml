@@ -1,0 +1,63 @@
+identity:
+  name: generate_subtitles
+  author: suprsonic
+  label:
+    en_US: "Generate SRT or VTT subtitles"
+description:
+  human:
+    en_US: "Generate timestamped SRT or WebVTT subtitle files from a public video or audio URL."
+  llm: "Generate SRT or VTT subtitles for a YouTube, TikTok, Instagram, X or Facebook video from its link, or for any audio or video file. Returns the subtitles as SRT or VTT text with the language, duration and number of cues. While a video's sound is still being fetched it answers status processing with retry_after_seconds: send the same request again, free, until the text comes. Use to caption a video or an audio file: a video on a page needs only its link, with no download first. For a plain transcript use stt or transcribe. Cost: 2 credits for the first 10 minutes of sound, then 1 per 2 minutes, charged only when a call succeeds."
+parameters:
+- name: audio_url
+  type: string
+  required: true
+  label:
+    en_US: "Audio or video URL"
+  human_description:
+    en_US: "URL to an audio or video file, or the link of a page that shows a video (YouTube and most other sites)."
+  llm_description: "URL to an audio or video file, or the link of a page that shows a video (YouTube and most other sites)."
+  form: llm
+  placeholder:
+    en_US: "e.g. https://example.com/video.mp4"
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: "Language"
+  human_description:
+    en_US: "Language spoken, as a code such as en or pt-BR. Left out, it is recognized."
+  llm_description: "Language spoken, as a code such as en or pt-BR. Left out, it is recognized."
+  form: llm
+- name: format
+  type: select
+  required: false
+  label:
+    en_US: "Format"
+  human_description:
+    en_US: "Subtitle format."
+  llm_description: "Subtitle format."
+  form: llm
+  default: "srt"
+  options:
+  - value: "srt"
+    label:
+      en_US: "SRT"
+  - value: "vtt"
+    label:
+      en_US: "VTT"
+output_schema:
+  type: object
+  properties:
+    subtitle_content:
+      type: string
+    format:
+      type: string
+    language:
+      type: string
+    duration_seconds:
+      type: number
+    utterance_count:
+      type: number
+extra:
+  python:
+    source: tools/generate_subtitles.py
