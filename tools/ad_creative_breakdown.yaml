@@ -1,0 +1,83 @@
+identity:
+  name: ad_creative_breakdown
+  author: suprsonic
+  label:
+    en_US: "Ad creative breakdown"
+description:
+  human:
+    en_US: "Break down a TikTok, Instagram Reel, or YouTube ad into hooks, full script, pacing metrics, and scene-by-scene storyboards."
+  llm: "Turn any competitor TikTok, Instagram Reels or YouTube ad URL into a structured creative tear-down: hook, script, CTA, pacing and scene-by-scene shots. Returns structured creative analysis for a video ad up to 5 minutes: hook (spoken hook, visual hook, on-screen text, hook type, why it works), script (framework, clean spoken script, on-screen copy, key claims, CTA), pacing (scene count, avg cut seconds, first cut timing, words per minute, energy arc), scene-by-scene storyboard, full timestamped transcript, and contact sheets (1h links). Answers status processing with retry_after_seconds while fetching: resend free until ready. Use to tear down TikTok, Reels or YouTube ads into structured hooks, scripts, pacing and scenes for creative strategy or UGC briefs. For raw frame sheets use video-watch; for transcript only use transcribe. Cost: 8 credits, charged only when a call succeeds."
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: "Url"
+  human_description:
+    en_US: "URL of the TikTok, Instagram Reels, YouTube, Facebook or supported video ad."
+  llm_description: "URL of the TikTok, Instagram Reels, YouTube, Facebook or supported video ad."
+  form: llm
+  placeholder:
+    en_US: "e.g. https://www.tiktok.com/@brand/video/7400000000000000000"
+- name: frames
+  type: number
+  required: false
+  label:
+    en_US: "Frames"
+  human_description:
+    en_US: "Visual frames sampled evenly across the ad for scene detection (4 to 48)."
+  llm_description: "Visual frames sampled evenly across the ad for scene detection (4 to 48)."
+  form: llm
+  default: 24
+- name: language
+  type: string
+  required: false
+  label:
+    en_US: "Language"
+  human_description:
+    en_US: "Language spoken in the ad, as a code such as en or es. Left out, it is recognized."
+  llm_description: "Language spoken in the ad, as a code such as en or es. Left out, it is recognized."
+  form: llm
+- name: context
+  type: string
+  required: false
+  label:
+    en_US: "Context"
+  human_description:
+    en_US: "Optional brief context (product category, target buyer, or angle) to frame the creative analysis."
+  llm_description: "Optional brief context (product category, target buyer, or angle) to frame the creative analysis."
+  form: llm
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+    platform:
+      type: string
+    title:
+      type: string
+    duration_seconds:
+      type: number
+    summary:
+      type: string
+    creative_format:
+      type: string
+    hook:
+      type: object
+    script:
+      type: object
+    pacing:
+      type: object
+    scenes:
+      type: array
+    transcript:
+      type: string
+    language:
+      type: string
+    sheets:
+      type: array
+    expires_at:
+      type: string
+extra:
+  python:
+    source: tools/ad_creative_breakdown.py
