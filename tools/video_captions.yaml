@@ -1,0 +1,72 @@
+identity:
+  name: video_captions
+  author: suprsonic
+  label:
+    en_US: "Video metadata and captions"
+description:
+  human:
+    en_US: "Read YouTube or TikTok video details, clean captions with timestamps, or list a channel/playlist from a server without datacenter IP blocks."
+  llm: "Get a video's title, duration, thumbnail and formats from YouTube, TikTok, Instagram, X, Facebook and 1,000+ other sites, with the captions a YouTube video or a TikTok has when you ask, or list the videos of a YouTube channel, a playlist or a TikTok account, up to 200 in one call. For a video: the title, duration, thumbnail, uploader, upload date, view count, platform and the available formats with their sizes. With `captions`: also a YouTube video's or TikTok's captions (language, automatic, transcript), or null with a `captions_note` that names the languages it has. For a channel, playlist or account: its title, uploader, platform and `videos`, each with its url, title, duration, upload date, view count and live status. Use to inspect a video before downloading it, or to list the videos of a channel, playlist or account so each one can be downloaded or transcribed. For what is said in a YouTube video or TikTok, `captions` is cheapest and fastest; without captions, and on other sites, use transcribe. For the file use video-download; to see what happens in it, video-watch. Cost: 1 credit, charged only when a call succeeds. From a prepaid balance: $2 per 1,000 calls."
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: "Url"
+  human_description:
+    en_US: "URL of the video, of the post containing it, or of a YouTube channel or playlist, a TikTok account or a Twitch channel's videos."
+  llm_description: "URL of the video, of the post containing it, or of a YouTube channel or playlist, a TikTok account or a Twitch channel's videos."
+  form: llm
+  placeholder:
+    en_US: "e.g. https://youtube.com/watch?v=dQw4w9WgXcQ"
+- name: max_videos
+  type: number
+  required: false
+  label:
+    en_US: "Max videos to list"
+  human_description:
+    en_US: "For a channel, playlist or account: how many of its videos to list (1 to 200)."
+  llm_description: "For a channel, playlist or account: how many of its videos to list (1 to 200)."
+  form: llm
+  default: 20
+- name: captions
+  type: string
+  required: false
+  label:
+    en_US: "Captions"
+  human_description:
+    en_US: "Also return the captions a YouTube video or a TikTok has, in this language: a code such as en or pt-BR, or original for the language it is spoken in. Included in the price."
+  llm_description: "Also return the captions a YouTube video or a TikTok has, in this language: a code such as en or pt-BR, or original for the language it is spoken in. Included in the price."
+  form: llm
+- name: caption_times
+  type: boolean
+  required: false
+  label:
+    en_US: "Include caption timestamps"
+  human_description:
+    en_US: "With captions: also each line with its start and end in seconds."
+  llm_description: "With captions: also each line with its start and end in seconds."
+  form: llm
+  default: false
+output_schema:
+  type: object
+  properties:
+    title:
+      type: string
+    duration_seconds:
+      type: number
+    thumbnail_url:
+      type: string
+    uploader:
+      type: string
+    upload_date:
+      type: string
+    view_count:
+      type: number
+    platform:
+      type: string
+    formats:
+      type: array
+extra:
+  python:
+    source: tools/video_captions.py
