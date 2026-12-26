@@ -34,6 +34,10 @@ tools:
   - tools/generate_image.yaml
   - tools/text_to_speech.yaml
   - tools/transcribe_audio.yaml
+  - tools/video_captions.yaml
+  - tools/watch_video.yaml
+  - tools/generate_subtitles.yaml
+  - tools/ad_creative_breakdown.yaml
 extra:
   python:
     source: provider/suprsonic.py
