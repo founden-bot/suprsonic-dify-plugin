@@ -12,7 +12,7 @@
     "failed_call_cost_usd": 0.0
   },
   "volume_pricing": "$2.00 / 1,000 tech-stack lookups ($1.00 / 1,000 WHOIS or DNS)",
-  "plain_english_credits": "One Suprsonic API key and one non-expiring credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
+  "plain_english_credits": "One Suprsonic API key and one prepaid credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
   "comparison": [
     {
       "provider": "Suprsonic (/v1/sites/intel)",

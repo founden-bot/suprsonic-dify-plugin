@@ -89,7 +89,7 @@ def _refusal(status: int, raw: bytes) -> str:
         told = error.get("tell_user") if isinstance(error, dict) else None
         return str(told) if told else (
             f"{said or 'This Suprsonic account is out of credits.'} "
-            f"Add credits once, no subscription (packs from $9, they never expire): {TOP_UP_URL}"
+            f"Add credits once, no subscription (packs from $9, valid for 12 months): {TOP_UP_URL}"
         )
     if status == 429:
         return said or "Suprsonic is rate limiting this key. Wait a few seconds and try again."

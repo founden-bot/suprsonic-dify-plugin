@@ -19,7 +19,7 @@ credentials_for_provider:
     placeholder:
       en_US: omk_...
     help:
-      en_US: Create a key at suprsonic.ai (25 free credits once your email is confirmed). Credits are bought once, from $9, and never expire.
+      en_US: Create a key at suprsonic.ai (25 free credits once your email is confirmed). Credits are bought once, from $9, and are valid for 12 months.
     url: https://suprsonic.ai/get-api-key?utm_source=dify&utm_medium=plugin&utm_campaign=api_key
 tools:
   - tools/web_search.yaml

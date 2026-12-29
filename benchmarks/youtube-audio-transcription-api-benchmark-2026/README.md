@@ -6,7 +6,7 @@ Live benchmark of audio and YouTube transcription with speaker diarization and t
 
 ## What Suprsonic credits buy (in plain English)
 
-One Suprsonic API key and one non-expiring credit balance pay for web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, website screenshots, tech stack/WHOIS lookups, and B2B company/email enrichment. Credits never expire and failed calls cost $0.
+One Suprsonic API key and one prepaid credit balance pay for web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, website screenshots, tech stack/WHOIS lookups, and B2B company/email enrichment. Credits are valid for 12 months and failed calls cost $0.
 
 ## Live Measured Performance (2026-12-13 UTC)
 
@@ -20,7 +20,7 @@ One Suprsonic API key and one non-expiring credit balance pay for web scraping a
 
 | Provider / Option | Pricing Model | Effective Rate | Monthly Minimum | Failed Calls | Unified Multimodal |
 |---|---|---|---|---|---|
-| **Suprsonic (/v1/speech/transcribe)** | Non-expiring packs ($9 / $29 / $99 / $250) | 3 credits / call (direct audio OR YouTube URL) | $0 | $0 | Yes (+ Voice TTS + Scrape + Search) |
+| **Suprsonic (/v1/speech/transcribe)** | Prepaid packs ($9 / $29 / $99 / $250) | 3 credits / call (direct audio OR YouTube URL) | $0 | $0 | Yes (+ Voice TTS + Scrape + Search) |
 | **DIY YouTube Downloader + Standalone STT** | Proxy/worker infra + per-minute STT key | Infra maintenance + $0.0043-$0.006/min | $20-$100/mo infra + STT key | Billed on proxy/worker failures | No (2-3 separate services) |
 | **Dify & n8n Ready Templates** | 1-click import with Suprsonic key | sales-call-to-crm-notes.yml / media-transcribe-brief.json | $0 | $0 | Yes (live on GitHub & Dify) |
 
@@ -31,10 +31,10 @@ One Suprsonic API key and one non-expiring credit balance pay for web scraping a
 - [`comparison-table.csv`](./comparison-table.csv): Spreadsheet-ready comparison CSV
 - [`run_benchmark.py`](./run_benchmark.py): Reproducible Python benchmark script
 
-## Quickstart & Non-Expiring Credit Packs
+## Quickstart & Prepaid Credit Packs
 
 1. [Get a free Suprsonic API key (25 free credits)](https://suprsonic.ai/get-api-key?utm_source=benchmarks&utm_medium=github&utm_campaign=youtube-audio-transcription-api-benchmark-2026)
-2. Buy one-time non-expiring credits with automatic Stripe Invoice PDF (no monthly subscription):
+2. Buy one-time credits, valid for 12 months, with automatic Stripe Invoice PDF (no monthly subscription):
    - [$9 Starter Pack (500 credits)](https://suprsonic.ai/app/api?buy_pack=starter_500&utm_source=benchmarks&utm_medium=github&utm_campaign=youtube-audio-transcription-api-benchmark-2026)
    - [$29 Developer Pack (2,500 credits)](https://suprsonic.ai/app/api?buy_pack=dev_29&utm_source=benchmarks&utm_medium=github&utm_campaign=youtube-audio-transcription-api-benchmark-2026)
    - [$99 Pro Pack (9,000 credits, +10% bonus)](https://suprsonic.ai/app/api?buy_pack=pro_99&utm_source=benchmarks&utm_medium=github&utm_campaign=youtube-audio-transcription-api-benchmark-2026)

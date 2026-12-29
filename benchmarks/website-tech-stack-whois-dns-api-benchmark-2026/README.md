@@ -6,7 +6,7 @@ Head-to-head benchmark comparing Suprsonic Site Intel ($2/1k tech stack, $1/1k W
 
 ## What Suprsonic credits buy (in plain English)
 
-One Suprsonic API key and one non-expiring credit balance pay for web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, website screenshots, tech stack/WHOIS lookups, and B2B company/email enrichment. Credits never expire and failed calls cost $0.
+One Suprsonic API key and one prepaid credit balance pay for web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, website screenshots, tech stack/WHOIS lookups, and B2B company/email enrichment. Credits are valid for 12 months and failed calls cost $0.
 
 ## Live Measured Performance (2026-12-13 UTC)
 
@@ -31,10 +31,10 @@ One Suprsonic API key and one non-expiring credit balance pay for web scraping a
 - [`comparison-table.csv`](./comparison-table.csv): Spreadsheet-ready comparison CSV
 - [`run_benchmark.py`](./run_benchmark.py): Reproducible Python benchmark script
 
-## Quickstart & Non-Expiring Credit Packs
+## Quickstart & Prepaid Credit Packs
 
 1. [Get a free Suprsonic API key (25 free credits)](https://suprsonic.ai/get-api-key?utm_source=benchmarks&utm_medium=github&utm_campaign=website-tech-stack-whois-dns-api-benchmark-2026)
-2. Buy one-time non-expiring credits with automatic Stripe Invoice PDF (no monthly subscription):
+2. Buy one-time credits, valid for 12 months, with automatic Stripe Invoice PDF (no monthly subscription):
    - [$9 Starter Pack (500 credits)](https://suprsonic.ai/app/api?buy_pack=starter_500&utm_source=benchmarks&utm_medium=github&utm_campaign=website-tech-stack-whois-dns-api-benchmark-2026)
    - [$29 Developer Pack (2,500 credits)](https://suprsonic.ai/app/api?buy_pack=dev_29&utm_source=benchmarks&utm_medium=github&utm_campaign=website-tech-stack-whois-dns-api-benchmark-2026)
    - [$99 Pro Pack (9,000 credits, +10% bonus)](https://suprsonic.ai/app/api?buy_pack=pro_99&utm_source=benchmarks&utm_medium=github&utm_campaign=website-tech-stack-whois-dns-api-benchmark-2026)

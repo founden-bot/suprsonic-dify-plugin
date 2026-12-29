@@ -43,11 +43,11 @@ and screenshot tools return the file.
 
 ## What Suprsonic credits buy (in plain English)
 
-One Suprsonic API key and one non-expiring credit balance pay for web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, website screenshots, tech stack lookups, and B2B company/email enrichment. Failed calls cost 0 credits.
+One Suprsonic API key and one prepaid credit balance pay for web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, website screenshots, tech stack lookups, and B2B company/email enrichment. Failed calls cost 0 credits.
 
 ## Credits
 
-Credits are bought once, with no subscription, and never expire:
+Credits are bought once, with no subscription, and are valid for 12 months:
 
 - [Starter Pack: $9 for 500 credits](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=dify&utm_medium=plugin&utm_campaign=readme)
 - [Builder Pack: $25 for 2,000 credits](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=dify&utm_medium=plugin&utm_campaign=readme)
