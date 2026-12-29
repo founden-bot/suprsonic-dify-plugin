@@ -45,6 +45,15 @@ parameters:
   - value: "vtt"
     label:
       en_US: "VTT"
+- name: source_job_id
+  type: string
+  required: false
+  label:
+    en_US: "Source job id"
+  human_description:
+    en_US: "When status is processing, send the returned source_job_id with the same inputs after retry_after_seconds to follow that download, including a failure. Omit on the first call."
+  llm_description: "When status is processing, send the returned source_job_id with the same inputs after retry_after_seconds to follow that download, including a failure. Omit on the first call."
+  form: llm
 output_schema:
   type: object
   properties:
