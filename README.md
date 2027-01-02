@@ -115,3 +115,12 @@ Measured across 100,000+ live production calls (`2026-12-02` to `2027-01-01 UTC`
 - **Zero-login live playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground)
 - **1-Click OAuth MCP Install:** [Install in Cursor](https://suprsonic.ai/mcp?client=cursor) | [Install in VS Code](https://suprsonic.ai/mcp?client=vscode) | [Claude Code & Codex](https://suprsonic.ai/mcp)
 - **Funding & Auto-Top-Up:** 25 free credits on [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key), prepaid Stripe packs from $9 (valid 12 months, optional Auto-Top-Up at 50 credits) on [suprsonic.ai/plans](https://suprsonic.ai/plans), or [Start 7-day Pro Trial ($0 today, 300 credits)](https://suprsonic.ai/app/subscription?plan=pro&sent_by=playground&screen_hint=signup).
+
+
+## Developer & Creator Partner Program (Earn +500 Credits Per Paid Referral)
+
+Building an n8n/Dify workflow template, open-source starter, MCP guide, or YouTube/TikTok developer tutorial with Suprsonic? Join the self-serve [Suprsonic Partner Program](https://suprsonic.ai/partners) (instant signup, zero manual review):
+
+- **Your audience gets +250 bonus API credits** automatically on their first paid credit pack (starting at $9 for 500 + 250 = 750 credits) or first paid Pro subscription.
+- **You earn +500 bonus API credits** automatically on every referred developer's first paid Stripe credit pack or Pro subscription (valid 12 months, no referral cap).
+- Append `?sref=your-code` to any Suprsonic URL (`/mcp`, `/apis/video-download`, `/plans`, or `/`) with 90-day first-party attribution. Grab your instant link at [suprsonic.ai/partners](https://suprsonic.ai/partners).
